@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html>
+<head><style> body { font-family: Arial, sans-serif; background-color: #f4f6f8; margin: 20px; line-height: 1.6; }
+ h1 { text-align: center; color: #2c3e50; background-color: #dfe6e9; padding: 10px; border-radius: 8px; } 
+ h2 { color: #0984e3; border-left: 5px solid #0984e3; padding-left: 10px; } 
+ pre { background-color: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; overflow-x: auto; } 
+ a { display: block; width: 150px; text-align: center; margin: 20px auto; padding: 10px; text-decoration: none; background-color: #0984e3; color: white; border-radius: 6px; } 
+ a:hover { background-color: #0652DD; } </style>
+    <title>Basics of C++</title>
+</head>
+<body>
+<h1 style="text-align:center">Virtual Functions</h1>
+<h2>Program 1</h2>
+<pre>
+ // Write a C++ program to create an abstract class Animal with an abstract method called sound(). Create derived classes Lion and Tiger that extend the Animal class and implement the sound() method to make a specific sound for each animal.
+#include <iostream>
+using namespace std;
+class Animal {
+public:
+    virtual void sound() = 0;
+};
+class Lion : public Animal {
+public:
+    void sound() override {
+        cout << "Lion says: Roar!" << endl;
+    }
+};
+class Tiger : public Animal {
+public:
+    void sound() override {
+        cout << "Tiger says: Growl!" << endl;
+    }
+};
+
+int main() {
+    Animal* a1 = new Lion();
+    Animal* a2 = new Tiger();
+    a1->sound();
+    a2->sound();
+    delete a1;
+    delete a2;
+
+    return 0;
+}  
+
+Output 
+Lion says: Roar!
+Tiger says: Growl!
+</pre>
+<h2>Program 2</h2>
+<pre>
+  // Write a C++ program to create an abstract class Animal with an abstract method called sound(). Create derived classes Lion and Tiger that extend the Animal class and implement the sound() method to make a specific sound for each animal.
+#include <iostream>
+using namespace std;
+class Animal {
+public:
+    virtual void sound() = 0;
+};
+class Lion : public Animal {
+public:
+    void sound() override {
+        cout << "Lion says: Roar!" << endl;
+    }
+};
+class Tiger : public Animal {
+public:
+    void sound() override {
+        cout << "Tiger says: Growl!" << endl;
+    }
+};
+
+int main() {
+    Lion lion;
+    Tiger tiger;
+    lion.sound();
+    tiger.sound();
+
+    return 0;
+}
+
+Output
+Lion says: Roar!
+Tiger says: Growl!
+</pre>
+<h2>Program 3</h2>
+<pre>
+ // Write a C++ program to create an abstract class Shape with abstract methods calculateArea() and calculatePerimeter(). Create derived classes Circle and Triangle that extend the Shape class and implement the respective methods to calculate the area and perimeter of each shape.
+#include <iostream>
+#include <cmath> 
+using namespace std;
+
+class Shape {
+public:
+    virtual double calculateArea() = 0;
+    virtual double calculatePerimeter() = 0;
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) {
+        radius = r;
+    }
+    double calculateArea() override {
+        return M_PI * radius * radius;
+    }
+    double calculatePerimeter() override {
+        return 2 * M_PI * radius;
+    }
+};
+
+class Triangle : public Shape {
+private:
+    double a, b, c; 
+public:
+    Triangle(double side1, double side2, double side3) {
+        a = side1;
+        b = side2;
+        c = side3;
+    }
+    double calculateArea() override {
+        double s = (a + b + c) / 2; 
+        return sqrt(s * (s - a) * (s - b) * (s - c));
+    }
+    double calculatePerimeter() override {
+        return a + b + c;
+    }
+};
+
+int main() {
+    Circle circle(5);
+    cout << "Circle Area: " << circle.calculateArea() << endl;
+    cout << "Circle Perimeter: " << circle.calculatePerimeter() << endl;
+    Triangle triangle(3, 4, 5);
+    cout << "Triangle Area: " << triangle.calculateArea() << endl;
+    cout << "Triangle Perimeter: " << triangle.calculatePerimeter() << endl;
+
+    return 0;
+}
+
+Output
+Circle Area: 78.5398
+Circle Perimeter: 31.4159
+Triangle Area: 6
+Triangle Perimeter: 12
+</pre>
+<h2>Program 4</h2>
+<pre>// Write a C++ program to create an abstract class BankAccount with abstract
+// methods deposit() and withdraw(). Create derived classes: SavingsAccount
+// and CurrentAccount that extend the BankAccount class and implement the
+// respective methods to handle deposits and withdrawals for each account
+// type.
+
+#include <iostream>
+using namespace std;
+class BankAccount
+{
+    virtual void deposite() = 0;
+    virtual void withdraw() = 0;
+};
+
+class SavingsAccount : public BankAccount
+{
+
+    float balance = 100;
+    float balance2 = balance;
+    float WD;
+
+public:
+    void setsaveblanc(float b)
+    {
+        balance = b + balance; 
+    }
+
+    void setsaveWdraw(float w)
+    {
+        WD = w; 
+    }
+    void deposite()
+    {
+        if (balance > 0.0)
+        {
+            cout << "You have deposite " << balance << " ruppes in your saving account" << endl;
+            cout << "Now your saving acc. balance is " << balance + balance2 << endl;
+        }
+    }
+
+    void withdraw()
+    {
+        if (WD > balance2)
+        {
+            cout << "You have not sufficent balance to withdraw" << endl;
+        }
+        else
+        {
+            cout << "Now your saving acc. balance after withdraw is " << balance - WD << " ruppes" << endl;
+        }
+    }
+};
+
+class CurrentAccount : public BankAccount
+{
+
+    float balance;
+    float WD;
+
+public:
+    void setcurblanc(float b)
+    {
+        balance = b;
+    }
+
+    void setcurdraw(float w)
+    {
+        WD = w; 
+    }
+    void deposite()
+    {
+        if (balance > 0.0)
+        {
+            cout << "You have deposite " << balance << " ruppes in your Current account" << endl;
+            cout << "Now your current acc. balance is " << balance << endl;
+        }
+    }
+    void withdraw()
+    {
+        if (WD > balance)
+        {
+            cout << "You can't withdraw because your balance is " << balance << " ruppes" << endl;
+        }
+        else
+        {
+            cout << "After withdraw your balance is " << balance - WD << " rupees" << endl;
+        }
+    }
+};
+
+int main()
+{
+    SavingsAccount obj1;
+    obj1.setsaveblanc(2000.87);
+    obj1.deposite();
+    obj1.setsaveWdraw(100);
+    obj1.withdraw();
+
+    CurrentAccount obj2;
+    obj2.setcurblanc(2900.87);
+    obj2.setcurdraw(100);
+    obj2.deposite();
+    obj2.withdraw();
+
+    return 0;
+}
+
+Output
+You have deposite 2100.87 ruppes in your saving account
+Now your saving acc. balance is 2200.87
+Now your saving acc. balance after withdraw is 2000.87 ruppes
+You have deposite 2900.87 ruppes in your Current account
+Now your current acc. balance is 2900.87
+After withdraw your balance is 2800.87 rupees
+</pre>
+<h2>Program 5</h2>
+<pre><xmp>
+    /*Write a C++ program to create an abstract class Animal with abstract methods eat() and sleep().
+Create derived classes Lion, Tiger, and Deer that extend the Animal class and implement the eat
+() and sleep() methods differently based on their specific behavior.*/
+#include<iostream>
+using namespace std;
+
+class Animal{
+virtual void eat()=0;
+virtual void sleep()=0;
+};
+
+class Lion:public Animal{
+    public:
+void eat(){
+    cout<<"About Lion"<<endl;
+cout<<"Lion is a carnivores animal and a pedator"<<endl;
+cout<<"Lion hunts other Animals to eat meat"<<endl;
+cout<<"Lion hunts in a pride"<<endl;
+}
+
+void sleep(){
+    cout<<"Lions sleep a lot around 16-20 hours"<<endl;
+    cout<<"They usually rest in a shade after hunting"<<endl;
+
+}
+};
+
+class Tiger{
+
+public:
+void eat(){
+    cout<<"About Tiger"<<endl;
+cout<<"Tiger is also a carnivores animal "<<endl;
+cout<<"Tiger hunts other Animals to eat like deer"<<endl;
+cout<<"tiger hunts alone"<<endl;
+cout<<"It stalks prey quietly before attacking"<<endl;
+}
+void sleep(){
+    cout<<"Tiger sleep in dense forests or caves "<<endl;
+    cout<<"They rest after hunting"<<endl;
+
+}
+};
+
+class Deer{
+
+public:
+void eat(){
+    cout<<"About Deer"<<endl;
+cout<<"Deer is a herbivores animal "<<endl;
+cout<<"Grazes in a group for safety "<<endl;
+}
+void sleep(){
+    cout<<"Deer sleep lightly because it must stay alert from predators"<<endl;
+    cout<<"ofen rests in forest or grassy areas"<<endl;
+
+}
+};
+
+int main(){
+    Lion obj1;
+    Tiger obj2;
+Deer obj3;
+
+obj1.eat();
+obj1.sleep();
+
+obj2.eat();
+obj2.sleep();
+
+obj3.eat();
+obj3.sleep();
+
+}
+
+Output
+About Lion
+Lion is a carnivores animal and a pedator
+Lion hunts other Animals to eat meat
+Lion hunts in a pride
+Lions sleep a lot around 16-20 hours
+They usually rest in a shade after hunting
+About Tiger
+Tiger is also a carnivores animal 
+Tiger hunts other Animals to eat like deer
+tiger hunts alone
+It stalks prey quietly before attacking
+Tiger sleep in dense forests or caves 
+They rest after hunting
+About Deer
+Deer is a herbivores animal 
+Grazes in a group for safety
+Deer sleep lightly because it must stay alert from predators
+ofen rests in forest or grassy areas
+</xmp></pre>
+<h2>Program 6</h2>
+<pre>
+  /*Write a C++ program to create an abstract class Employee with abstract methods
+calculateSalary() and displayInfo(). Create derived classes Manager and Programmer
+that extend the Employee class and implement the respective methods to calculate 
+salary and display information for each role.*/
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Employee {
+protected:
+    char name[50];
+    char ID[10];
+    float baseSalary;
+
+public:
+    void setName(const char* n) {
+        strcpy(name, n);
+    }
+
+    void setID(const char* id) {
+        strcpy(ID, id);
+    }
+
+    void setBaseSalary(float s) {
+        baseSalary = s;
+    }
+    virtual float calculateSalary() = 0;
+    virtual void displayInfo() = 0;
+};
+
+class Manager : public Employee {
+    float bonus;
+    float allowance;
+
+public:
+    void setBonus(float b) {
+        bonus = b;
+    }
+
+    void setAllowance(float a) {
+        allowance = a;
+    }
+
+    float calculateSalary() override {
+        return baseSalary + bonus + allowance;
+    }
+
+    void displayInfo() override {
+        cout << "Manager Name: " << name << endl;
+        cout << "Manager ID: " << ID << endl;
+        cout << "Total Salary: " << calculateSalary() << endl;
+        cout << "-----------------------------" << endl;
+    }
+};
+
+class Programmer : public Employee {
+    float overtime;
+    float hra; 
+
+public:
+    void setOvertime(float o) {
+        overtime = o;
+    }
+
+    void setHRA(float h) {
+        hra = h;
+    }
+
+    float calculateSalary() override {
+        return baseSalary + overtime + hra;
+    }
+
+    void displayInfo() override {
+        cout << "Programmer Name: " << name << endl;
+        cout << "Programmer ID: " << ID << endl;
+        cout << "Total Salary: " << calculateSalary() << endl;
+        cout << "-----------------------------" << endl;
+    }
+};
+
+int main() {
+    Manager m;
+    m.setName("Nakul");
+    m.setID("N123");
+    m.setBaseSalary(10000);
+    m.setBonus(2000);
+    m.setAllowance(4000);
+    m.displayInfo();
+    Programmer p;
+    p.setName("Sahil");
+    p.setID("S156");
+    p.setBaseSalary(8000);
+    p.setOvertime(1500);
+    p.setHRA(2000);
+    p.displayInfo();
+
+    return 0;
+}  
+
+Output
+Manager Name: Nakul
+Manager ID: N123
+Total Salary: 16000
+-----------------------------
+Programmer Name: Sahil
+Programmer ID: S156
+Total Salary: 11500
+-----------------------------
+</pre>
+<h2>Program 7</h2>
+<pre>
+    // Write a C++ program to create an abstract class Shape3D with abstract methods calculateVolume() and calculateSurfaceArea(). Create derived classes Sphere and Cube that extend the Shape3D class and implement the respective methods to calculate the volume and surface area of each shape
+#include <iostream>
+#include <cmath> 
+using namespace std;
+class Shape3D {
+public:
+    virtual double calculateVolume() = 0;
+    virtual double calculateSurfaceArea() = 0;
+};
+class Sphere : public Shape3D {
+private:
+    double radius;
+
+public:
+    Sphere(double r) {
+        radius = r;
+    }
+
+    double calculateVolume() override {
+        return (4.0 / 3.0) * M_PI * pow(radius, 3);
+    }
+
+    double calculateSurfaceArea() override {
+        return 4 * M_PI * pow(radius, 2);
+    }
+};
+class Cube : public Shape3D {
+private:
+    double side;
+
+public:
+    Cube(double s) {
+        side = s;
+    }
+
+    double calculateVolume() override {
+        return pow(side, 3);
+    }
+
+    double calculateSurfaceArea() override {
+        return 6 * pow(side, 2);
+    }
+};
+int main() {
+    Sphere sphere(5); 
+    Cube cube(4);   
+
+    cout << "Sphere Volume: " << sphere.calculateVolume() << endl;
+    cout << "Sphere Surface Area: " << sphere.calculateSurfaceArea() << endl;
+    cout << "Cube Volume: " << cube.calculateVolume() << endl;
+    cout << "Cube Surface Area: " << cube.calculateSurfaceArea() << endl;
+
+    return 0;
+}
+
+Output
+Sphere Volume: 523.599
+Sphere Surface Area: 314.159
+Cube Volume: 64
+Cube Surface Area: 96
+</pre>
+<h2>Program 8</h2>
+<pre>
+    // Write a C++ program to create an abstract class Vehicle with abstract methods startEngine() and stopEngine(). Create derived classes Car and Motorcycle that extend the Vehicle class and implement the respective methods to start and stop the engines for each vehicle type.
+#include <iostream>
+using namespace std;
+class Vehicle {
+public:
+    virtual void startEngine() = 0;
+    virtual void stopEngine() = 0;
+};
+class Car : public Vehicle {
+public:
+    void startEngine() override {
+        cout << "Car engine started. Vroom vroom!" << endl;
+    }
+    void stopEngine() override {
+        cout << "Car engine stopped." << endl;
+    }
+};
+class Motorcycle : public Vehicle {
+public:
+    void startEngine() override {
+        cout << "Motorcycle engine started. Brmmm brmmm!" << endl;
+    }
+    void stopEngine() override {
+        cout << "Motorcycle engine stopped." << endl;
+    }
+};
+
+int main() {
+    Car myCar;
+    Motorcycle myBike;
+
+    myCar.startEngine();
+    myCar.stopEngine();
+
+    myBike.startEngine();
+    myBike.stopEngine();
+
+    return 0;
+}
+
+Output
+Car engine started. Vroom vroom!
+Car engine stopped.
+Motorcycle engine started. Brmmm brmmm!
+Motorcycle engine stopped.
+</pre>
+<h2>Program 9</h2>
+<pre><xmp>
+  /*Write a C++ program to create an abstract class Person with abstract methods eat() and 
+exercise(). Create derived classes Athlete and LazyPerson that extend the Person class 
+and implement the respective methods to describe how each person eats and exercises.*/
+
+#include <iostream>
+using namespace std;
+
+class Person{
+    public:
+    virtual void eat()=0;
+    virtual void exercise()=0;
+};
+
+class Athlete:public Person{
+
+public:
+    void eat(){
+        cout<<"Athlete eats healthy food and take a Balanced diet in every meal. "<<endl;
+        cout<<"There meal include All kinds of nutritions,vitamins,macros and micros. "<<endl;
+    }
+
+    void exercise(){
+        cout<<"Athlete do exercise every day "<<endl;
+        cout<<"Trains daily, Practice their sports and also exercise daily for fitness. "<<endl;
+        cout<<"Athlete prefers Healthy Food and daily exercises. "<<endl;
+    }
+};
+
+class LazyPerson:public Person{
+    public:
+
+    void eat(){
+        cout<<"Lazy Persons Eats junk food in most of there meals." <<endl;
+        cout<<"They doesn't care about their health and eats irreguarly. "<<endl;
+        
+    }
+
+    void exercise(){
+        cout<<"Lazy persons don't do excercise "<<endl;
+        cout<<"They don't do any exercise not even gym And also don't practice any sports. "<<endl;
+        cout<<"They don't eat healthy and avoid physical exercise. "<<endl;
+
+    }
+};
+
+int main(){
+    Athlete obj1;
+    cout<<"Athlete Info:- "<<endl;
+    obj1.eat();
+    obj1.exercise();
+
+    cout<<"Lazy person Info:- "<<endl;
+   LazyPerson obj2;
+    obj2.eat();
+    obj2.exercise();
+}  
+
+Output
+Athlete Info:- 
+Athlete eats healthy food and take a Balanced diet in every meal. 
+There meal include All kinds of nutritions,vitamins,macros and micros. 
+Athlete do exercise every day 
+Trains daily, Practice their sports and also exercise daily for fitness. 
+Athlete prefers Healthy Food and daily exercises. 
+Lazy person Info:- 
+Lazy Persons Eats junk food in most of there meals.
+They doesn't care about their health and eats irreguarly. 
+Lazy persons don't do excercise 
+They don't do any exercise not even gym And also don't practice any sports. 
+They don't eat healthy and avoid physical exercise. 
+</xmp></pre>
+<h2>Program 10</h2>
+<pre>
+    /*Write a C++ program to create an abstract class Instrument with abstract methods play() and 
+tune(). Create derived classes for Glockenspiel and Violin that extend the Instrument class 
+and implement the respective methods to play and tune each instrument.*/
+
+#include<iostream>
+using namespace std;
+
+class Instrument {
+public:
+    virtual void play() = 0;
+    virtual void tune() = 0;
+};
+class Glockenspiel : public Instrument {
+public:
+    void play() {
+        cout << "Playing the Glockenspiel with mallets." << endl;
+    }
+
+    void tune() {
+        cout << "Tuning the Glockenspiel by adjusting the bars." << endl;
+    }
+};
+
+class Violin : public Instrument {
+public:
+    void play() {
+        cout << "Playing the Violin with a bow." << endl;
+    }
+
+    void tune() {
+        cout << "Tuning the Violin by tightening or loosening the strings." << endl;
+    }
+};
+
+int main() {
+    Glockenspiel g;
+    Violin v;
+
+    g.play();
+    g.tune();
+
+    cout << endl;
+
+    v.play();
+    v.tune();
+
+    return 0;
+}
+
+Output
+Playing the Glockenspiel with mallets.
+Tuning the Glockenspiel by adjusting the bars.
+
+Playing the Violin with a bow.
+Tuning the Violin by tightening or loosening the strings.
+</pre>
+<h2>Program 11</h2>
+<pre><xmp>
+  /*Write a C++ program to create an abstract class Shape2D with abstract methods draw() and 
+resize(). Create derived classes Rectangle and Circle that extend the Shape2D class and 
+implement the respective methods to draw and resize each shape.*/
+
+#include<iostream>
+using namespace std;
+
+class Shape2D {
+    public:
+    virtual void Draw()=0;
+    virtual void resize()=0;
+};
+
+class Rectangle: public Shape2D {
+    public:
+void Draw(){
+    cout<<"Drawing Rectangle using Lenght and Breadth."<<endl;
+}
+void resize(){
+    cout<<"Resizing the Rectangle by changing it's dimension."<<endl;
+}
+};
+
+class Circle: public Shape2D {
+public:
+    void Draw(){
+    cout<<"Drawing Circle using Radius."<<endl;
+}
+void resize(){
+    cout<<"Resizing the Circle by changing it's Radius."<<endl;
+}
+};
+
+int main(){
+    Rectangle obj1;
+    Circle obj2;
+    obj1.Draw();
+    obj1.resize();
+
+    cout<<endl;
+
+    obj2.Draw();
+    obj2.resize();
+    
+    return 0;
+}
+  
+Output
+Drawing Rectangle using Lenght and Breadth.
+Resizing the Rectangle by changing it's dimension.
+
+Drawing Circle using Radius.
+Resizing the Circle by changing it's Radius.
+</xmp></pre>
+<h2>Program 12</h2>
+<pre>
+    /*Write a C++ program to create an abstract class GeometricShape with abstract methods area()
+and perimeter(). Create derived classes Triangle and Square that extend the GeometricShape
+class and implement the respective methods to calculate the area and perimeter of each shape*/
+
+#include <iostream>
+using namespace std;
+
+class GeometricShape
+{
+public:
+    virtual void area() = 0;
+    virtual void perimeter() = 0;
+};
+
+class Triangle : public GeometricShape
+{
+    float base;
+    float height;
+    float S1;
+    float S2;
+    float S3;
+
+public:
+    void setBase(float b)
+    {
+        base = b;
+    }
+    void setHeight(float h)
+    {
+        height = h;
+    }
+    void setS1(float s)
+    {
+        S1 = s;
+    }
+    void setS2(float s)
+    {
+        S2 = s;
+    }
+    void setS3(float s)
+    {
+        S3 = s;
+    }
+    void area()
+    {
+        float t_area = 0.5* base * height;
+        cout << "Area of Triangle is: "<< t_area << endl;
+    }
+
+    void perimeter()
+    {
+        float t_peri=S1+S2+S3;
+        cout << "Perimeter of Triangle is: " << t_peri<< endl;
+    }
+};
+
+class Square : public GeometricShape
+{
+    float Side;
+
+public:
+    void setSide(float s)
+    {
+        Side=s;
+    }
+    
+    void area()
+    {
+        float t_area = Side*Side;
+        cout << "Area of Square is: "<< t_area << endl;
+    }
+
+    void perimeter()
+    {
+        float t_peri=4*Side;
+        cout << "Perimeter of Square is: " << t_peri<< endl;
+    }
+};
+
+int main(){
+    Triangle obj1;
+    Square obj2;
+
+    obj1.setBase(22.0);
+    obj1.setHeight(10.0);
+    obj1.setS1(20.0);
+    obj1.setS2(20.0);
+    obj1.setS3(20.0);
+    obj1.area();
+    obj1.perimeter();
+
+    obj2.setSide(20.0);
+    obj2.area();
+    obj2.perimeter();
+
+}
+
+Output
+Area of Triangle is: 110
+Perimeter of Triangle is: 60
+Area of Square is: 400
+Perimeter of Square is: 80
+</pre>
+<h2>Program 13</h2>
+<pre><xmp>
+   /*Write a C++ program to create an abstract class Bird with abstract methods fly() and 
+makeSound(). Create derived classes Eagle and Hawk that extend the Bird class and implement 
+the respective methods to describe how each bird flies and makes a sound.*/
+#include<iostream>
+using namespace std;
+class Bird{
+    public:
+    virtual void fly()=0;
+    virtual void makeSound()=0;
+
+};
+class Eagle:public Bird{
+    public:
+    void fly(){
+        cout<<"Flies very high in the sky"<<endl;
+        cout<<"Has powerful and long wings which glides smoothly "<<endl;
+    }
+
+    void makeSound(){
+        cout<<"Produces a sharp screeching sound"<<endl;
+    }
+};
+class Hawk:public Bird{
+    public:
+    void fly(){
+        cout<<"Flies fast makes quick turns"<<endl;
+
+        cout<<"Hunts by diving rapidly"<<endl;
+       
+    }
+
+    void makeSound(){
+        cout<<"Makes a high-pitched cry"<<endl;
+    }
+};
+int main(){
+    Eagle obj1;
+    Hawk obj2;
+
+    obj1.fly();
+    obj1.makeSound();
+    cout<<endl;
+
+    obj2.fly();
+    obj2.makeSound();
+
+    return 0;
+} 
+</xmp></pre>
+<a href="index.html">Back to Home</a>
+</body>
+</html>

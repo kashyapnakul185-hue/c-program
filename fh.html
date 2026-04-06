@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+<head><style> body { font-family: Arial, sans-serif; background-color: #f4f6f8; margin: 20px; line-height: 1.6; }
+ h1 { text-align: center; color: #2c3e50; background-color: #dfe6e9; padding: 10px; border-radius: 8px; } 
+ h2 { color: #0984e3; border-left: 5px solid #0984e3; padding-left: 10px; } 
+ pre { background-color: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; overflow-x: auto; } 
+ a { display: block; width: 150px; text-align: center; margin: 20px auto; padding: 10px; text-decoration: none; background-color: #0984e3; color: white; border-radius: 6px; } 
+ a:hover { background-color: #0652DD; } </style>
+    <title>Basics of C++</title>
+</head>
+<body>
+<h1 style="text-align:center">File Handling</h1>
+<h2>Program 1</h2>
+<pre>
+    //Write a C++ program to create a new text file and write some text into it.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+fstream f("file",ios::out);
+if(f.is_open()){
+    f<<"hello";
+}
+    return 0;
+}
+
+
+File Contained
+hello
+</pre>
+<h2>Program 2</h2>
+<pre><xmp>
+//Write a C++ program to open an existing text file and display its contents on the console.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+    char s;
+fstream f("file",ios::in);
+    if(f.is_open()){
+        while(!f.eof()){
+            s=f.get();
+             cout<<s;
+        }
+
+    }
+
+    return 0;
+}
+
+OUTPUT
+hello
+</xmp>    
+</pre>
+<h2>Program 3</h2>
+<pre><xmp>
+//Write a C++ program to count the number of lines in a text file.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+    char s;
+    int c=1;
+fstream f("file",ios::in);
+    if(f.is_open()){
+        while(!f.eof()){
+            s=f.get();
+             cout<<s;
+             if(s=='\n'){
+                c++;
+             }
+        }
+        cout<<"number of lines are: "<<c;
+    }
+
+    return 0;
+}
+
+OUTPUT
+number of lines are: 1
+</xmp>
+</pre>
+<h2>Program 4</h2>
+<pre><xmp>
+  //Write a C++ program to count the number of words in a text file.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+    char s;
+fstream f("file",ios::in);
+    if(f.is_open()){
+         f.seekg(0,ios::end);
+      cout<<"number of words are: "<<f.tellg()<<endl;
+      f.seekg(0,ios::beg);
+        while(!f.eof()){
+            s=f.get();
+cout<<s;
+        }
+    }
+
+    return 0;
+}
+
+OUTPUT
+Number of words are: 5
+</xmp></pre>
+<h2>Program 5</h2>
+<pre><xmp>
+ //Write a C++ program to copy the contents of one text file to another.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+fstream f("file",ios::in);
+fstream f2("file2",ios::out);
+char s;
+while(f.get(s)){
+    f2.put(s);
+}
+cout<<"data copied";
+f.close();
+f2.close();
+
+return 0;
+}
+
+OUTPUT
+data copied
+</xmp></pre>
+<h2>
+    Program 6
+</h2>
+<pre><xmp>
+  //Write a C++ program to find and replace a specific word in a text file.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+fstream f("file",ios::in|ios::out);
+char s;
+while(f.get(s)){
+    if(s=='.'){
+        f.seekp(-1, ios::cur); 
+        f.put('*');          
+    }
+} 
+    f.close();
+
+    return 0;
+}
+
+File Contained
+hello
+</xmp></pre>
+<h2>Program 7</h2>
+<pre><xmp>
+ //Write a C++ program to append new data to an existing text file.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+fstream f("file",ios::app);
+if(f.is_open()){
+    f<<"hello";
+}
+    return 0;
+}
+
+File Contained
+hello
+</xmp></pre>
+<h2>Program 8</h2>
+<pre><xmp>
+  //Write a C++ program to sort the lines of a text file in alphabetical order.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+string a[10],t;
+int i,j,n=0;
+fstream f("file",ios::in);
+if(f.is_open()){
+    while(getline(f,a[n])){
+    n++;
+}
+}
+f.close();
+for(i=0;i<n;i++){
+    for(j=i+1;j<n;j++){
+        if(a[i]>a[j]){ 
+            t=a[i];
+            a[i]=a[j];
+            a[j]=t;
+        }
+    }
+}
+fstream f2("file",ios::out);
+for(i=0;i<n;i++){
+    f2<<a[i]<<endl;
+}
+cout<<"data sorted sucessfully";
+f2.close();
+return 0;
+}  
+
+OUTPUT
+data sorted successfully
+</xmp></pre>
+<h2>Program 9</h2>
+<pre><xmp>
+  //Write a C++ program to merge multiple text files into a single file.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+fstream f("file",ios::in);
+fstream f2("file2",ios::in);
+fstream f3("combined",ios::out);
+if(f.is_open()){
+char s;
+while(f.get(s)){
+    f3.put(s);
+}
+while(f2.get(s)){
+    f3.put(s);
+}
+
+cout<<"data merged";
+f.close();
+f2.close();
+f3.close();
+}
+    return 0;
+}
+    
+OUTPUT
+data merged
+</xmp>
+</pre>
+<h2>Program 10</h2>
+<pre><xmp>
+//Write a C++ program to split a large text file into smaller files of equal size.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+fstream f("file",ios::out);
+fstream f2("file2",ios::in);
+fstream f3("combined",ios::in);
+if(f.is_open()){
+char s;
+while(f.get(s)){
+    f2.put(s);
+}
+while(f.get(s)){
+    f3.put(s);
+}
+
+cout<<"data merged";
+f.close();
+f2.close();
+f3.close();
+}
+    return 0;
+}
+   
+OUTPUT
+File split into 3 smaller files successfully.
+</xmp>
+</pre>
+<h2>Program 11</h2>
+<pre><xmp>
+ //Write a C++ program to search for a specific string in a text file and display its line number(s).
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+    string str;
+    int c=1;
+fstream f("file.txt",ios::in);
+if(f.is_open()){
+while(!f.eof()){
+   while( getline(f,str)){
+if(str=="my"){
+cout<<"line no is: "<<c<<endl;
+}
+c++;
+}    
+}}
+
+    return 0;
+}  
+
+OUTPUT
+Found on line: 2
+Found on line: 4
+</xmp></pre>
+<h2>Program 12</h2>
+<pre><xmp>
+  //Write a C++ program to encrypt the contents of a text file using a simple encryption algorithm.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+    char ch;
+    string str;
+fstream f("file.txt",ios::in);
+if(f.is_open()){
+while(!f.eof()){
+    ch=f.get();
+    if(ch>=1&&ch<=32){
+        ch='1';
+    }
+    else if(ch>=97&&ch<=112){
+        ch=ch+1;
+    }
+    else if(ch>=65&&ch<=90){
+        ch=ch+1;
+    }
+  
+        cout<<ch;
+    
+}
+
+}
+
+    return 0;
+}  
+
+OUTPUT
+Ifmmp 
+</xmp></pre>
+<h2>Program 13</h2>
+<pre><xmp>
+  //Write a C++ program to decrypt the contents of a text file encrypted using the above algorithm.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+    char ch;
+    string str;
+fstream f("file.txt",ios::in);
+if(f.is_open()){
+while(!f.eof()){
+    ch=f.get();
+ if(ch=='1'){
+ch=32;
+ }
+    else if(ch>=97&&ch<=112){
+        ch=ch-1;
+    }
+    else if(ch>=65&&ch<=90){
+        ch=ch-1;
+    }
+  
+        cout<<ch;
+    
+}
+
+}
+
+    return 0;
+}
+
+OUTPUT
+Hello World!
+</xmp></pre>
+<h2>Program 14</h2>
+<pre><xmp>
+    //Write a C++ program to read a CSV file and display its contents in tabular form.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+    char ch;
+    string str;
+fstream f("file.csv",ios::in);
+if(f.is_open()){
+while(!f.eof()){
+    ch=f.get();
+  if(ch==','){
+    ch='\t';
+  }
+  else if(ch=='\n'){
+    ch='\n';
+  }
+  cout<<ch;
+
+}
+}
+f.close();
+    return 0;
+}
+
+OUTPUT
+Name    Age     City
+Alice   23      New York
+Bob     30      Los Angeles
+</xmp></pre>
+<h2>
+    Program 15
+</h2>
+<pre><xmp>
+  //Write a C++ program to calculate the average of numbers stored in a file.
+#include<iostream>
+#include<fstream>
+using namespace std;
+int main(){
+char ch;
+int y=0,count=0,avg=0;
+fstream f("file.txt",ios::in);
+if(f.is_open()){
+    while(!f.eof()){
+        ch=f.get();
+        if(ch>='0'&&ch<='9'){
+            y=y+(ch-'0');
+            count++;
+        }
+    }
+avg=y/count;
+cout<<avg;
+}
+
+    return 0;
+}
+
+OUTPUT
+Average of numbers = 30s
+</xmp></pre>
+<a href="index.html">Back to Home</a>
+</body>
+</html>

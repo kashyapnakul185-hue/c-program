@@ -1,0 +1,2249 @@
+!DOCTYPE html>
+<html>
+<head><style> body { font-family: Arial, sans-serif; background-color: #f4f6f8; margin: 20px; line-height: 1.6; }
+ h1 { text-align: center; color: #2c3e50; background-color: #dfe6e9; padding: 10px; border-radius: 8px; } 
+ h2 { color: #0984e3; border-left: 5px solid #0984e3; padding-left: 10px; } 
+ pre { background-color: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; overflow-x: auto; } 
+ a { display: block; width: 150px; text-align: center; margin: 20px auto; padding: 10px; text-decoration: none; background-color: #0984e3; color: white; border-radius: 6px; } 
+ a:hover { background-color: #0652DD; } </style>
+    <title>Basics of C++</title>
+</head>
+<body>
+<h1 style="text-align:center">Object Oriented Programming</h1>
+<h2>Program 1</h2>
+<pre>
+    // Write a C++ program to create a class called "Person" with a name and age attribute. Create two instances of the "Person" class, set their attributes using the constructor, and print their name and age.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Person {
+public:
+    char name[50];
+    int age;
+
+    Person(char n[], int a) {
+        strcpy(name, n);
+        age = a;
+    }
+};
+
+int main() {
+    Person p1("John", 25);
+    Person p2("Jane", 30);
+
+    cout << "Person 1: " << p1.name << ", " << p1.age << " years" << endl;
+    cout << "Person 2: " << p2.name << ", " << p2.age << " years" << endl;
+
+    return 0;
+}
+
+
+Output
+Person 1: John, 25 years
+Person 2: Jane, 30 years
+</pre>
+<h2>Program 2</h2>
+<pre>
+  // Write a C++ program to create a class called "Dog" with a name and breed attribute. Create two instances of the "Dog" class, set their attributes using the constructor and modify the attributes using the setter methods and print the updated values.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Dog {
+public:
+    char name[50];
+    char breed[50];
+
+    Dog(char n[], char b[]) {
+        strcpy(name, n);
+        strcpy(breed, b);
+    }
+
+    void setName(char n[]) {
+        strcpy(name, n);
+    }
+
+    void setBreed(char b[]) {
+        strcpy(breed, b);
+    }
+};
+
+int main() {
+    Dog dog1("Buddy", "Labrador");
+    Dog dog2("Max", "German Shepherd");
+
+    cout << "Before update:" << endl;
+    cout << "Dog 1: " << dog1.name << ", " << dog1.breed << endl;
+    cout << "Dog 2: " << dog2.name << ", " << dog2.breed << endl;
+
+    dog1.setName("Charlie");
+    dog1.setBreed("Beagle");
+    dog2.setName("Rocky");
+    dog2.setBreed("Bulldog");
+
+    cout << "\nAfter update:" << endl;
+    cout << "Dog 1: " << dog1.name << ", " << dog1.breed << endl;
+    cout << "Dog 2: " << dog2.name << ", " << dog2.breed << endl;
+
+    return 0;
+}
+
+Output
+Before update:
+Dog 1: Buddy, Labrador
+Dog 2: Max, German Shepherd
+
+After update:
+Dog 1: Charlie, Beagle
+Dog 2: Rocky, Bulldog
+</pre>
+<h2>Program 3</h2>
+<pre>
+    // Write a C++ program to create a class called "Rectangle" with width and height attributes. Calculate the area and perimeter of the rectangle.
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+public:
+    int width, height;
+
+    Rectangle(int w, int h) {
+        width = w;
+        height = h;
+    }
+
+    int area() {
+        return width * height;
+    }
+
+    int perimeter() {
+        return 2 * (width + height);
+    }
+};
+
+int main() {
+    Rectangle r(10, 5);
+
+    cout << "Rectangle: " << r.width << " x " << r.height << endl;
+    cout << "Area: " << r.area() << endl;
+    cout << "Perimeter: " << r.perimeter() << endl;
+
+    return 0;
+}
+
+Output
+Rectangle: 10 x 5
+Area: 50
+Perimeter: 30
+</pre>
+<h2>Program 4</h2>
+<pre>
+    // Write a C++ program to create a class called "Circle" with a radius attribute. You can access and modify this attribute. Calculate the area and circumference of the circle.
+#include <iostream>
+using namespace std;
+
+class Circle {
+public:
+    float radius;
+
+    Circle(float r) {
+        radius = r;
+    }
+
+    void setRadius(float r) {
+        radius = r;
+    }
+
+    float getRadius() {
+        return radius;
+    }
+
+    float area() {
+        return 3.14159 * radius * radius;
+    }
+
+    float circumference() {
+        return 2 * 3.14159 * radius;
+    }
+};
+
+int main() {
+    Circle c(5);
+
+    cout << "Circle with radius: " << c.getRadius() << endl;
+    cout << "Area: " << c.area() << endl;
+    cout << "Circumference: " << c.circumference() << endl;
+
+    c.setRadius(7);
+    cout << "\nUpdated radius: " << c.getRadius() << endl;
+    cout << "New Area: " << c.area() << endl;
+    cout << "New Circumference: " << c.circumference() << endl;
+
+    return 0;
+}
+
+
+Output
+Circle with radius: 5
+Area: 78.5397
+Circumference: 31.4159
+
+Updated radius: 7
+New Area: 153.938
+New Circumference: 43.9823
+</pre>
+<h2>Program 5</h2>
+<pre>
+    // Write a C++ program to create a class called "Book" with attributes for title, author, and ISBN, and methods to add and remove books from a collection.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Book {
+public:
+    char title[100];
+    char author[50];
+    char isbn[20];
+
+    Book(char t[], char a[], char i[]) {
+        strcpy(title, t);
+        strcpy(author, a);
+        strcpy(isbn, i);
+    }
+
+    void display() {
+        cout << "Title: " << title << ", Author: " << author << ", ISBN: " << isbn << endl;
+    }
+};
+
+class Library {
+    Book* books[100];
+    int count;
+
+public:
+    Library() {
+        count = 0;
+    }
+
+    void addBook(Book* b) {
+        books[count++] = b;
+        cout << "Book added successfully!" << endl;
+    }
+
+    void removeBook(char isbn[]) {
+        for (int i = 0; i < count; i++) {
+            if (strcmp(books[i]->isbn, isbn) == 0) {
+                for (int j = i; j < count - 1; j++) {
+                    books[j] = books[j + 1];
+                }
+                count--;
+                cout << "Book removed!" << endl;
+                return;
+            }
+        }
+        cout << "Book not found!" << endl;
+    }
+
+    void displayAll() {
+        cout << "\nAll Books:" << endl;
+        for (int i = 0; i < count; i++) {
+            books[i]->display();
+        }
+    }
+};
+
+int main() {
+    Library lib;
+    Book b1("C++ Programming", "John Smith", "123456");
+    Book b2("Data Structures", "Jane Doe", "789012");
+
+    lib.addBook(&b1);
+    lib.addBook(&b2);
+    lib.displayAll();
+
+    lib.removeBook("123456");
+    lib.displayAll();
+
+    return 0;
+}
+Output 
+Book added successfully!
+Book added successfully!
+
+All Books:
+Title: C++ Programming, Author: John Smith, ISBN: 123456
+Title: Data Structures, Author: Jane Doe, ISBN: 789012
+Book removed!
+
+All Books:
+Title: Data Structures, Author: Jane Doe, ISBN: 789012
+</pre>
+<h2>Program 6</h2>
+<pre>
+    // Write a C++ program to create a class called "Employee" with a name, job title, and salary attributes, and methods to calculate and update salary.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Employee {
+public:
+    char name[50];
+    char jobTitle[50];
+    float salary;
+
+    Employee(char n[], char t[], float s) {
+        strcpy(name, n);
+        strcpy(jobTitle, t);
+        salary = s;
+    }
+
+    float calculateSalary() {
+        return salary;
+    }
+
+    void updateSalary(float newSalary) {
+        salary = newSalary;
+        cout << "Salary updated to Rs. " << salary << endl;
+    }
+
+    void display() {
+        cout << "Name: " << name << ", Title: " << jobTitle << ", Salary: Rs. " << salary << endl;
+    }
+};
+
+int main() {
+    Employee e1("John Smith", "Manager", 50000);
+
+    e1.display();
+    cout << "Calculated Salary: Rs. " << e1.calculateSalary() << endl;
+
+    e1.updateSalary(55000);
+    e1.display();
+
+    return 0;
+}
+
+
+Output
+Name: John Smith, Title: Manager, Salary: Rs. 50000
+Calculated Salary: Rs. 50000
+Salary updated to Rs. 55000
+Name: John Smith, Title: Manager, Salary: Rs. 55000
+</pre>
+<h2>Program 7</h2>
+<pre>
+    // Write a C++ program to create a class called "Bank" with a collection of accounts and methods to add and remove accounts, and to deposit and withdraw money. Also define a class called "Account" to maintain account details of a particular customer.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Account {
+public:
+    int accountNumber;
+    char customerName[50];
+    float balance;
+
+    Account(int acc, char name[], float bal) {
+        accountNumber = acc;
+        strcpy(customerName, name);
+        balance = bal;
+    }
+
+    void deposit(float amount) {
+        balance += amount;
+        cout << "Deposited Rs. " << amount << endl;
+    }
+
+    void withdraw(float amount) {
+        if (amount <= balance) {
+            balance -= amount;
+            cout << "Withdrew Rs. " << amount << endl;
+        } else {
+            cout << "Insufficient balance!" << endl;
+        }
+    }
+
+    void display() {
+        cout << "Account No: " << accountNumber << ", Name: " << customerName << ", Balance: Rs. " << balance << endl;
+    }
+};
+
+class Bank {
+    Account* accounts[100];
+    int count;
+
+public:
+    Bank() {
+        count = 0;
+    }
+
+    void addAccount(Account* acc) {
+        accounts[count++] = acc;
+        cout << "Account added!" << endl;
+    }
+
+    void removeAccount(int accNum) {
+        for (int i = 0; i < count; i++) {
+            if (accounts[i]->accountNumber == accNum) {
+                for (int j = i; j < count - 1; j++) {
+                    accounts[j] = accounts[j + 1];
+                }
+                count--;
+                cout << "Account removed!" << endl;
+                return;
+            }
+        }
+        cout << "Account not found!" << endl;
+    }
+
+    Account* findAccount(int accNum) {
+        for (int i = 0; i < count; i++) {
+            if (accounts[i]->accountNumber == accNum) {
+                return accounts[i];
+            }
+        }
+        return NULL;
+    }
+};
+
+int main() {
+    Bank bank;
+    Account a1(1001, "John", 5000);
+    Account a2(1002, "Jane", 10000);
+
+    bank.addAccount(&a1);
+    bank.addAccount(&a2);
+
+    Account* acc = bank.findAccount(1001);
+    if (acc) {
+        acc->deposit(2000);
+        acc->withdraw(1000);
+        acc->display();
+    }
+
+    return 0;
+}
+
+
+Output 
+Account added!
+Account added!
+Deposited Rs. 2000
+Withdrew Rs. 1000
+Account No: 1001, Name: John, Balance: Rs. 6000
+</pre>
+<h2>Program 8</h2>
+<pre>
+    // Write a C++ program to create a class called "TrafficLight" with attributes for color and duration, and methods to change the color and check for red or green.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class TrafficLight {
+public:
+    char color[20];
+    int duration;
+
+    TrafficLight(char c[], int d) {
+        strcpy(color, c);
+        duration = d;
+    }
+
+    void changeColor(char newColor[]) {
+        strcpy(color, newColor);
+        cout << "Light changed to " << color << endl;
+    }
+
+    bool isRed() {
+        return strcmp(color, "red") == 0;
+    }
+
+    bool isGreen() {
+        return strcmp(color, "green") == 0;
+    }
+
+    void display() {
+        cout << "Color: " << color << ", Duration: " << duration << " seconds" << endl;
+    }
+};
+
+int main() {
+    TrafficLight light("red", 60);
+
+    light.display();
+    cout << "Is Red: " << (light.isRed() ? "Yes" : "No") << endl;
+
+    light.changeColor("green");
+    cout << "Is Green: " << (light.isGreen() ? "Yes" : "No") << endl;
+
+    return 0;
+}
+
+
+Output
+Color: red, Duration: 60 seconds
+Is Red: Yes
+Light changed to green
+Is Green: Yes
+</pre>
+<h2>Program 9</h2>
+<pre>
+ // Write a C++ program to create a class called "Employee" with a name, salary, and hire date attributes, and a method to calculate years of service.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Employee {
+public:
+    char name[50];
+    float salary;
+    int hireYear;
+
+    Employee(char n[], float s, int year) {
+        strcpy(name, n);
+        salary = s;
+        hireYear = year;
+    }
+
+    int calculateYearsOfService(int currentYear) {
+        return currentYear - hireYear;
+    }
+
+    void display() {
+        cout << "Name: " << name << ", Salary: Rs. " << salary << ", Hired: " << hireYear << endl;
+    }
+};
+
+int main() {
+    Employee e1("John Smith", 50000, 2018);
+    Employee e2("Jane Doe", 60000, 2015);
+
+    e1.display();
+    cout << "Years of Service: " << e1.calculateYearsOfService(2026) << endl;
+
+    e2.display();
+    cout << "Years of Service: " << e2.calculateYearsOfService(2026) << endl;
+
+    return 0;
+}
+
+
+Output
+Name: John Smith, Salary: Rs. 50000, Hired: 2018
+Years of Service: 8
+Name: Jane Doe, Salary: Rs. 60000, Hired: 2015
+Years of Service: 11
+</pre>
+<h2>Program 10</h2>
+<pre>
+    // Write a C++ program to create a class called "Student" with a name, grade, and courses attributes, and methods to add and remove courses.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Student {
+public:
+    char name[50];
+    char grade;
+    char courses[10][50];
+    int courseCount;
+
+    Student(char n[], char g) {
+        strcpy(name, n);
+        grade = g;
+        courseCount = 0;
+    }
+
+    void addCourse(char course[]) {
+        if (courseCount < 10) {
+            strcpy(courses[courseCount++], course);
+            cout << "Course added: " << course << endl;
+        } else {
+            cout << "Cannot add more courses!" << endl;
+        }
+    }
+
+    void removeCourse(char course[]) {
+        for (int i = 0; i < courseCount; i++) {
+            if (strcmp(courses[i], course) == 0) {
+                for (int j = i; j < courseCount - 1; j++) {
+                    strcpy(courses[j], courses[j + 1]);
+                }
+                courseCount--;
+                cout << "Course removed: " << course << endl;
+                return;
+            }
+        }
+        cout << "Course not found!" << endl;
+    }
+
+    void display() {
+        cout << "Name: " << name << ", Grade: " << grade << endl;
+        cout << "Courses: ";
+        for (int i = 0; i < courseCount; i++) {
+            cout << courses[i];
+            if (i < courseCount - 1) cout << ", ";
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    Student s1("Alice", 'A');
+
+    s1.addCourse("Mathematics");
+    s1.addCourse("Physics");
+    s1.addCourse("Chemistry");
+    s1.display();
+
+    s1.removeCourse("Physics");
+    s1.display();
+
+    return 0;
+}
+
+
+Output
+Course added: Mathematics
+Course added: Physics
+Course added: Chemistry
+Name: Alice, Grade: A
+Courses: Mathematics, Physics, Chemistry
+Course removed: Physics
+Name: Alice, Grade: A
+Courses: Mathematics, Chemistry
+</pre>
+<h2>Program 11</h2>
+<pre>
+    // Write a C++ program to create a class called "Library" with a collection of books and methods to add and remove books.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Book {
+public:
+    char title[100];
+    char author[50];
+
+    Book(char t[], char a[]) {
+        strcpy(title, t);
+        strcpy(author, a);
+    }
+
+    void display() {
+        cout << "Title: " << title << ", Author: " << author << endl;
+    }
+};
+
+class Library {
+    Book* books[100];
+    int count;
+
+public:
+    Library() {
+        count = 0;
+    }
+
+    void addBook(Book* b) {
+        books[count++] = b;
+        cout << "Book added!" << endl;
+    }
+
+    void removeBook(char title[]) {
+        for (int i = 0; i < count; i++) {
+            if (strcmp(books[i]->title, title) == 0) {
+                for (int j = i; j < count - 1; j++) {
+                    books[j] = books[j + 1];
+                }
+                count--;
+                cout << "Book removed!" << endl;
+                return;
+            }
+        }
+        cout << "Book not found!" << endl;
+    }
+
+    void displayAll() {
+        cout << "\nLibrary Books:" << endl;
+        for (int i = 0; i < count; i++) {
+            books[i]->display();
+        }
+    }
+};
+
+int main() {
+    Library lib;
+    Book b1("C++ Programming", "John Smith");
+    Book b2("Java Basics", "Jane Doe");
+    Book b3("Python Guide", "Bob Wilson");
+
+    lib.addBook(&b1);
+    lib.addBook(&b2);
+    lib.addBook(&b3);
+    lib.displayAll();
+
+    lib.removeBook("Java Basics");
+    lib.displayAll();
+
+    return 0;
+}
+
+
+Output 
+Book added!
+Book added!
+Book added!
+
+Library Books:
+Title: C++ Programming, Author: John Smith
+Title: Java Basics, Author: Jane Doe
+Title: Python Guide, Author: Bob Wilson
+Book removed!
+
+Library Books:
+Title: C++ Programming, Author: John Smith
+Title: Python Guide, Author: Bob Wilson
+</pre>
+<h2>Program 12</h2>
+<pre>
+ // Write a C++ program to create a class called "Airplane" with a flight number, destination, and departure time attributes, and methods to check flight status and delay.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Airplane {
+public:
+    int flightNumber;
+    char destination[50];
+    char departureTime[20];
+    char status[20];
+    int delayMinutes;
+
+    Airplane(int fn, char dest[], char time[]) {
+        flightNumber = fn;
+        strcpy(destination, dest);
+        strcpy(departureTime, time);
+        strcpy(status, "On Time");
+        delayMinutes = 0;
+    }
+
+    void checkStatus() {
+        cout << "Flight " << flightNumber << " to " << destination << endl;
+        cout << "Departure: " << departureTime << ", Status: " << status << endl;
+        if (delayMinutes > 0) {
+            cout << "Delayed by " << delayMinutes << " minutes" << endl;
+        }
+    }
+
+    void delay(int minutes) {
+        delayMinutes = minutes;
+        strcpy(status, "Delayed");
+        cout << "Flight delayed by " << minutes << " minutes" << endl;
+    }
+};
+
+int main() {
+    Airplane a1(101, "New York", "10:30 AM");
+    Airplane a2(202, "London", "2:00 PM");
+
+    a1.checkStatus();
+    cout << endl;
+    a2.checkStatus();
+
+    a2.delay(45);
+    a2.checkStatus();
+
+    return 0;
+}
+
+
+Output
+Flight 101 to New York
+Departure: 10:30 AM, Status: On Time
+
+Flight 202 to London
+Departure: 2:00 PM, Status: On Time
+Flight delayed by 45 minutes
+Flight 202 to London
+Departure: 2:00 PM, Status: Delayed
+Delayed by 45 minutes
+</pre>
+<h2>Program 13</h2>
+<pre>
+ // Write a C++ program to create a class called "Inventory" with a collection of products and methods to add and remove products, and to check for low inventory.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Product {
+public:
+    char name[50];
+    int quantity;
+    int minThreshold;
+
+    Product(char n[], int qty, int min) {
+        strcpy(name, n);
+        quantity = qty;
+        minThreshold = min;
+    }
+
+    bool isLowInventory() {
+        return quantity <= minThreshold;
+    }
+
+    void display() {
+        cout << "Product: " << name << ", Quantity: " << quantity;
+        if (isLowInventory()) {
+            cout << " [LOW INVENTORY]";
+        }
+        cout << endl;
+    }
+};
+
+class Inventory {
+    Product* products[100];
+    int count;
+
+public:
+    Inventory() {
+        count = 0;
+    }
+
+    void addProduct(Product* p) {
+        products[count++] = p;
+        cout << "Product added!" << endl;
+    }
+
+    void removeProduct(char name[]) {
+        for (int i = 0; i < count; i++) {
+            if (strcmp(products[i]->name, name) == 0) {
+                for (int j = i; j < count - 1; j++) {
+                    products[j] = products[j + 1];
+                }
+                count--;
+                cout << "Product removed!" << endl;
+                return;
+            }
+        }
+        cout << "Product not found!" << endl;
+    }
+
+    void checkLowInventory() {
+        cout << "\nLow Inventory Alert:" << endl;
+        for (int i = 0; i < count; i++) {
+            if (products[i]->isLowInventory()) {
+                products[i]->display();
+            }
+        }
+    }
+
+    void displayAll() {
+        cout << "\nAll Products:" << endl;
+        for (int i = 0; i < count; i++) {
+            products[i]->display();
+        }
+    }
+};
+
+int main() {
+    Inventory inv;
+    Product p1("Laptop", 50, 10);
+    Product p2("Mouse", 8, 15);
+    Product p3("Keyboard", 5, 10);
+
+    inv.addProduct(&p1);
+    inv.addProduct(&p2);
+    inv.addProduct(&p3);
+
+    inv.displayAll();
+    inv.checkLowInventory();
+
+    return 0;
+}
+
+
+Output 
+Product added!
+Product added!
+Product added!
+
+All Products:
+Product: Laptop, Quantity: 50
+Product: Mouse, Quantity: 8 [LOW INVENTORY]
+Product: Keyboard, Quantity: 5 [LOW INVENTORY]
+
+Low Inventory Alert:
+Product: Mouse, Quantity: 8 [LOW INVENTORY]
+Product: Keyboard, Quantity: 5 [LOW INVENTORY]
+</pre>
+<h2>Program 14</h2>
+<pre>
+ // Write a C++ program to create a class called "School" with attributes for students, teachers, and classes, and methods to add and remove students and teachers, and to create classes.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Student {
+public:
+    char name[50];
+    int id;
+
+    Student(char n[], int i) {
+        strcpy(name, n);
+        id = i;
+    }
+
+    void display() {
+        cout << "Student: " << name << " (ID: " << id << ")" << endl;
+    }
+};
+
+class Teacher {
+public:
+    char name[50];
+    char subject[50];
+
+    Teacher(char n[], char s[]) {
+        strcpy(name, n);
+        strcpy(subject, s);
+    }
+
+    void display() {
+        cout << "Teacher: " << name << " (" << subject << ")" << endl;
+    }
+};
+
+class SchoolClass {
+public:
+    char className[20];
+    char teacher[50];
+    int studentCount;
+
+    SchoolClass(char c[], char t[]) {
+        strcpy(className, c);
+        strcpy(teacher, t);
+        studentCount = 0;
+    }
+
+    void display() {
+        cout << "Class: " << className << ", Teacher: " << teacher << endl;
+    }
+};
+
+class School {
+    Student* students[100];
+    Teacher* teachers[20];
+    SchoolClass* classes[10];
+    int studentCount, teacherCount, classCount;
+
+public:
+    School() {
+        studentCount = teacherCount = classCount = 0;
+    }
+
+    void addStudent(Student* s) {
+        students[studentCount++] = s;
+        cout << "Student added!" << endl;
+    }
+
+    void removeStudent(int id) {
+        for (int i = 0; i < studentCount; i++) {
+            if (students[i]->id == id) {
+                for (int j = i; j < studentCount - 1; j++) {
+                    students[j] = students[j + 1];
+                }
+                studentCount--;
+                cout << "Student removed!" << endl;
+                return;
+            }
+        }
+        cout << "Student not found!" << endl;
+    }
+
+    void addTeacher(Teacher* t) {
+        teachers[teacherCount++] = t;
+        cout << "Teacher added!" << endl;
+    }
+
+    void addClass(SchoolClass* c) {
+        classes[classCount++] = c;
+        cout << "Class created!" << endl;
+    }
+
+    void displayAll() {
+        cout << "\n=== Students ===" << endl;
+        for (int i = 0; i < studentCount; i++) {
+            students[i]->display();
+        }
+
+        cout << "\n=== Teachers ===" << endl;
+        for (int i = 0; i < teacherCount; i++) {
+            teachers[i]->display();
+        }
+
+        cout << "\n=== Classes ===" << endl;
+        for (int i = 0; i < classCount; i++) {
+            classes[i]->display();
+        }
+    }
+};
+
+int main() {
+    School school;
+
+    Student s1("Alice", 1);
+    Student s2("Bob", 2);
+    Teacher t1("Mr. Smith", "Mathematics");
+    SchoolClass c1("10th Grade", "Mr. Smith");
+
+    school.addStudent(&s1);
+    school.addStudent(&s2);
+    school.addTeacher(&t1);
+    school.addClass(&c1);
+
+    school.displayAll();
+
+    return 0;
+}
+
+Output
+Student added!
+Student added!
+Teacher added!
+Class created!
+
+=== Students ===
+Student: Alice (ID: 1)
+Student: Bob (ID: 2)
+
+=== Teachers ===
+Teacher: Mr. Smith (Mathematics)
+
+=== Classes ===
+Class: 10th Grade, Teacher: Mr. Smith
+</pre>
+<h2>Program 15</h2>
+<pre>
+ // Write a C++ program to create a class called "MusicLibrary" with a collection of songs and methods to add and remove songs, and to play a random song.
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+class Song {
+public:
+    char title[100];
+    char artist[50];
+    int duration;
+
+    Song(char t[], char a[], int d) {
+        strcpy(title, t);
+        strcpy(artist, a);
+        duration = d;
+    }
+
+    void play() {
+        cout << "Now Playing: " << title << " by " << artist << " (" << duration << " sec)" << endl;
+    }
+};
+
+class MusicLibrary {
+    Song* songs[100];
+    int count;
+
+public:
+    MusicLibrary() {
+        count = 0;
+        srand(time(0));
+    }
+
+    void addSong(Song* s) {
+        songs[count++] = s;
+        cout << "Song added!" << endl;
+    }
+
+    void removeSong(char title[]) {
+        for (int i = 0; i < count; i++) {
+            if (strcmp(songs[i]->title, title) == 0) {
+                for (int j = i; j < count - 1; j++) {
+                    songs[j] = songs[j + 1];
+                }
+                count--;
+                cout << "Song removed!" << endl;
+                return;
+            }
+        }
+        cout << "Song not found!" << endl;
+    }
+
+    void playRandom() {
+        if (count > 0) {
+            int index = rand() % count;
+            cout << "\n";
+            songs[index]->play();
+        } else {
+            cout << "No songs in library!" << endl;
+        }
+    }
+
+    void displayAll() {
+        cout << "\nMusic Library:" << endl;
+        for (int i = 0; i < count; i++) {
+            cout << i + 1 << ". ";
+            songs[i]->play();
+        }
+    }
+};
+
+int main() {
+    MusicLibrary lib;
+
+    Song s1("Bohemian Rhapsody", "Queen", 354);
+    Song s2("Imagine", "John Lennon", 183);
+    Song s3("Hotel California", "Eagles", 391);
+
+    lib.addSong(&s1);
+    lib.addSong(&s2);
+    lib.addSong(&s3);
+
+    lib.displayAll();
+    lib.playRandom();
+    lib.playRandom();
+
+    return 0;
+}
+
+
+Output
+Song added!
+Song added!
+Song added!
+
+Music Library:
+1. Now Playing: Bohemian Rhapsody by Queen (354 sec)
+2. Now Playing: Imagine by John Lennon (183 sec)
+3. Now Playing: Hotel California by Eagles (391 sec)
+
+Now Playing: Imagine by John Lennon (183 sec)
+
+Now Playing: Bohemian Rhapsody by Queen (354 sec)
+</pre>
+<h2>Program 16</h2>
+<pre>
+    // Write a C++ program to create a class called "Shape" with abstract methods for calculating area and perimeter, and subclasses for "Rectangle", "Circle", and "Triangle".
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual float area() = 0;
+    virtual float perimeter() = 0;
+    virtual ~Shape() {}
+};
+
+class Rectangle : public Shape {
+    float width, height;
+public:
+    Rectangle(float w, float h) : width(w), height(h) {}
+
+    float area() {
+        return width * height;
+    }
+
+    float perimeter() {
+        return 2 * (width + height);
+    }
+};
+
+class Circle : public Shape {
+    float radius;
+public:
+    Circle(float r) : radius(r) {}
+
+    float area() {
+        return 3.14159 * radius * radius;
+    }
+
+    float perimeter() {
+        return 2 * 3.14159 * radius;
+    }
+};
+
+class Triangle : public Shape {
+    float a, b, c;
+public:
+    Triangle(float x, float y, float z) : a(x), b(y), c(z) {}
+
+    float area() {
+        float s = (a + b + c) / 2;
+        return sqrt(s * (s - a) * (s - b) * (s - c));
+    }
+
+    float perimeter() {
+        return a + b + c;
+    }
+};
+
+int main() {
+    Rectangle r(10, 5);
+    Circle c(7);
+    Triangle t(3, 4, 5);
+
+    cout << "Rectangle: Area = " << r.area() << ", Perimeter = " << r.perimeter() << endl;
+    cout << "Circle: Area = " << c.area() << ", Perimeter = " << c.perimeter() << endl;
+    cout << "Triangle: Area = " << t.area() << ", Perimeter = " << t.perimeter() << endl;
+
+    return 0;
+}
+
+
+Output
+Rectangle: Area = 50, Perimeter = 30
+Circle: Area = 153.938, Perimeter = 43.9823
+Triangle: Area = 6, Perimeter = 12
+</pre>
+<h2>Program 17</h2>
+<pre>
+    // Write a C++ program to create a class called "Movie" with attributes for title, director, actors, and reviews, and methods for adding and retrieving reviews.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Movie {
+public:
+    char title[100];
+    char director[50];
+    char actors[10][50];
+    int actorCount;
+    int reviews[10];
+    int reviewCount;
+
+    Movie(char t[], char d[]) {
+        strcpy(title, t);
+        strcpy(director, d);
+        actorCount = reviewCount = 0;
+    }
+
+    void addActor(char actor[]) {
+        if (actorCount < 10) {
+            strcpy(actors[actorCount++], actor);
+            cout << "Actor added!" << endl;
+        }
+    }
+
+    void addReview(int rating) {
+        if (rating >= 1 && rating <= 5 && reviewCount < 10) {
+            reviews[reviewCount++] = rating;
+            cout << "Review added!" << endl;
+        }
+    }
+
+    void displayReviews() {
+        cout << "\nReviews for " << title << ":" << endl;
+        if (reviewCount == 0) {
+            cout << "No reviews yet." << endl;
+            return;
+        }
+        int sum = 0;
+        for (int i = 0; i < reviewCount; i++) {
+            cout << "Review " << i + 1 << ": " << reviews[i] << "/5" << endl;
+            sum += reviews[i];
+        }
+        cout << "Average: " << (float)sum / reviewCount << "/5" << endl;
+    }
+
+    void display() {
+        cout << "\nTitle: " << title << ", Director: " << director << endl;
+        cout << "Actors: ";
+        for (int i = 0; i < actorCount; i++) {
+            cout << actors[i];
+            if (i < actorCount - 1) cout << ", ";
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    Movie m1("Inception", "Christopher Nolan");
+
+    m1.addActor("Leonardo DiCaprio");
+    m1.addActor("Tom Hardy");
+    m1.addActor("Ellen Page");
+
+    m1.addReview(5);
+    m1.addReview(4);
+    m1.addReview(5);
+
+    m1.display();
+    m1.displayReviews();
+
+    return 0;
+}
+
+
+Output
+Actor added!
+Actor added!
+Actor added!
+Review added!
+Review added!
+Review added!
+
+Title: Inception, Director: Christopher Nolan
+Actors: Leonardo DiCaprio, Tom Hardy, Ellen Page
+
+Reviews for Inception:
+Review 1: 5/5
+Review 2: 4/5
+Review 3: 5/5
+Average: 4.66667/5
+</pre>
+<h2>Program 18</h2>
+<pre>
+ // Write a C++ program to create a class called "Restaurant" with attributes for menu items, prices, and ratings, and methods to add and remove items, and to calculate average rating.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class MenuItem {
+public:
+    char name[50];
+    float price;
+
+    MenuItem(char n[], float p) {
+        strcpy(name, n);
+        price = p;
+    }
+
+    void display() {
+        cout << name << " - Rs. " << price << endl;
+    }
+};
+
+class Restaurant {
+    MenuItem* items[50];
+    int itemCount;
+    float ratings[10];
+    int ratingCount;
+
+public:
+    Restaurant() {
+        itemCount = ratingCount = 0;
+    }
+
+    void addItem(char name[], float price) {
+        items[itemCount++] = new MenuItem(name, price);
+        cout << "Item added!" << endl;
+    }
+
+    void removeItem(char name[]) {
+        for (int i = 0; i < itemCount; i++) {
+            if (strcmp(items[i]->name, name) == 0) {
+                for (int j = i; j < itemCount - 1; j++) {
+                    items[j] = items[j + 1];
+                }
+                itemCount--;
+                cout << "Item removed!" << endl;
+                return;
+            }
+        }
+        cout << "Item not found!" << endl;
+    }
+
+    void addRating(float rating) {
+        if (rating >= 1 && rating <= 5 && ratingCount < 10) {
+            ratings[ratingCount++] = rating;
+        }
+    }
+
+    float averageRating() {
+        if (ratingCount == 0) return 0;
+        float sum = 0;
+        for (int i = 0; i < ratingCount; i++) {
+            sum += ratings[i];
+        }
+        return sum / ratingCount;
+    }
+
+    void displayMenu() {
+        cout << "\n=== Menu ===" << endl;
+        for (int i = 0; i < itemCount; i++) {
+            items[i]->display();
+        }
+    }
+};
+
+int main() {
+    Restaurant r;
+
+    r.addItem("Pizza", 299);
+    r.addItem("Burger", 149);
+    r.addItem("Pasta", 199);
+    r.addItem("Salad", 99);
+
+    r.displayMenu();
+
+    r.addRating(4.5);
+    r.addRating(4.0);
+    r.addRating(5.0);
+
+    cout << "\nAverage Rating: " << r.averageRating() << "/5" << endl;
+
+    r.removeItem("Burger");
+    r.displayMenu();
+
+    return 0;
+}
+
+
+Output
+Item added!
+Item added!
+Item added!
+Item added!
+
+=== Menu ===
+Pizza - Rs. 299
+Burger - Rs. 149
+Pasta - Rs. 199
+Salad - Rs. 99
+
+Average Rating: 4.5/5
+Item removed!
+
+=== Menu ===
+Pizza - Rs. 299
+Pasta - Rs. 199
+Salad - Rs. 99
+</pre>
+<h2>Program 19</h2>
+<pre>
+    // Write a C++ program to create a class with methods to search for flights and hotels, and to book and cancel reservations.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Reservation {
+public:
+    int id;
+    char type[20];
+    char details[100];
+    bool active;
+
+    Reservation(int i, char t[], char d[]) {
+        id = i;
+        strcpy(type, t);
+        strcpy(details, d);
+        active = true;
+    }
+
+    void display() {
+        cout << type << " Booking #" << id << ": " << details << endl;
+    }
+};
+
+class TravelService {
+    Reservation* reservations[100];
+    int count;
+    int nextId;
+
+public:
+    TravelService() {
+        count = 0;
+        nextId = 1;
+    }
+
+    Reservation* searchFlight(char destination[]) {
+        cout << "Searching flights to " << destination << "..." << endl;
+        cout << "Flight found: AI101 to " << destination << " at 10:00 AM" << endl;
+        return NULL;
+    }
+
+    Reservation* searchHotel(char city[]) {
+        cout << "Searching hotels in " << city << "..." << endl;
+        cout << "Hotel found: Grand Hotel in " << city << " - Rs. 5000/night" << endl;
+        return NULL;
+    }
+
+    int bookFlight(char destination[], char date[]) {
+        char details[100];
+        sprintf(details, "%s on %s", destination, date);
+        reservations[count++] = new Reservation(nextId++, "Flight", details);
+        cout << "Flight booked successfully! Confirmation #" << (nextId - 1) << endl;
+        return nextId - 1;
+    }
+
+    int bookHotel(char city[], char date[]) {
+        char details[100];
+        sprintf(details, "%s from %s", city, date);
+        reservations[count++] = new Reservation(nextId++, "Hotel", details);
+        cout << "Hotel booked successfully! Confirmation #" << (nextId - 1) << endl;
+        return nextId - 1;
+    }
+
+    void cancelReservation(int id) {
+        for (int i = 0; i < count; i++) {
+            if (reservations[i]->id == id && reservations[i]->active) {
+                reservations[i]->active = false;
+                cout << "Reservation #" << id << " cancelled!" << endl;
+                return;
+            }
+        }
+        cout << "Reservation not found!" << endl;
+    }
+
+    void displayReservations() {
+        cout << "\n=== Your Reservations ===" << endl;
+        for (int i = 0; i < count; i++) {
+            if (reservations[i]->active) {
+                reservations[i]->display();
+            }
+        }
+    }
+};
+
+int main() {
+    TravelService travel;
+
+    travel.searchFlight("Goa");
+    travel.searchHotel("Goa");
+
+    int flightId = travel.bookFlight("Goa", "2026-05-15");
+    int hotelId = travel.bookHotel("Goa", "2026-05-15");
+
+    travel.displayReservations();
+
+    travel.cancelReservation(flightId);
+    travel.displayReservations();
+
+    return 0;
+}
+
+
+Output 
+Searching flights to Goa...
+Flight found: AI101 to Goa at 10:00 AM
+Searching hotels in Goa...
+Hotel found: Grand Hotel in Goa - Rs. 5000/night
+Flight booked successfully! Confirmation #1
+Hotel booked successfully! Confirmation #2
+
+=== Your Reservations ===
+Flight Booking #1: Goa on 2026-05-15
+Hotel Booking #2: Goa from 2026-05-15
+Reservation #1 cancelled!
+
+=== Your Reservations ===
+Hotel Booking #2: Goa from 2026-05-15
+</pre>
+<h2>Program 20</h2>
+<pre>
+  // Create a class showing an example of default constructor.
+#include <iostream>
+using namespace std;
+
+class Student {
+public:
+    int rollno;
+    char name[50];
+
+    Student() {
+        rollno = 0;
+        strcpy(name, "Unknown");
+        cout << "Default constructor called!" << endl;
+    }
+
+    void display() {
+        cout << "Roll No: " << rollno << ", Name: " << name << endl;
+    }
+};
+
+int main() {
+    Student s1;
+    s1.display();
+
+    Student s2;
+    s2.display();
+
+    return 0;
+}
+
+
+Output
+Default constructor called!
+Roll No: 0, Name: Unknown
+Default constructor called!
+Roll No: 0, Name: Unknown
+</pre>
+<h2>Program 21</h2>
+<pre>
+ // Create a class showing an example of parameterized constructor.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Student {
+public:
+    int rollno;
+    char name[50];
+
+    Student(int r, char n[]) {
+        rollno = r;
+        strcpy(name, n);
+        cout << "Parameterized constructor called!" << endl;
+    }
+
+    void display() {
+        cout << "Roll No: " << rollno << ", Name: " << name << endl;
+    }
+};
+
+int main() {
+    Student s1(1, "Alice");
+    s1.display();
+
+    Student s2(2, "Bob");
+    s2.display();
+
+    return 0;
+}
+
+
+Output
+Parameterized constructor called!
+Roll No: 1, Name: Alice
+Parameterized constructor called!
+Roll No: 2, Name: Bob
+</pre>
+<h2>Program 22</h2>
+<pre>
+    // Create a class showing an example of copy constructor.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Student {
+public:
+    int rollno;
+    char name[50];
+
+    Student(int r, char n[]) {
+        rollno = r;
+        strcpy(name, n);
+        cout << "Parameterized constructor called!" << endl;
+    }
+
+    Student(Student& s) {
+        rollno = s.rollno;
+        strcpy(name, s.name);
+        cout << "Copy constructor called!" << endl;
+    }
+
+    void display() {
+        cout << "Roll No: " << rollno << ", Name: " << name << endl;
+    }
+};
+
+int main() {
+    Student s1(1, "Alice");
+    s1.display();
+
+    Student s2(s1);
+    s2.display();
+
+    return 0;
+}
+
+
+Output
+Parameterized constructor called!
+Roll No: 1, Name: Alice
+Copy constructor called!
+Roll No: 1, Name: Alice
+</pre>
+<h2>Program 23</h2>
+<pre>
+// Create a class entering the rollno, name and class of the student from user but rollno should be automatically generated as we enter the information of 10 students
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Student {
+public:
+    int rollno;
+    char name[50];
+    char className[20];
+    static int nextRollno;
+    Student(const char n[], const char c[]) {
+        rollno = nextRollno++;
+        strcpy(name, n);
+        strcpy(className, c);
+    }
+
+    void display() {
+        cout << "Roll No: " << rollno 
+             << ", Name: " << name 
+             << ", Class: " << className << endl;
+    }
+};
+
+int Student::nextRollno = 1;
+
+int main() {
+    Student* students[10];  
+
+    char name[50], className[20];
+
+    cout << "Enter details for 10 students:" << endl;
+
+    for (int i = 0; i < 10; i++) {
+        cout << "\nStudent " << i + 1 << ":" << endl;
+        cin.ignore(); 
+        cout << "Enter name: ";
+        cin.getline(name, 50);
+        cout << "Enter class: ";
+        cin.getline(className, 20);
+
+        students[i] = new Student(name, className);
+    }
+
+    cout << "\n=== All Students ===" << endl;
+    for (int i = 0; i < 10; i++) {
+        students[i]->display();
+    }
+
+    // Free dynamically allocated memory
+    for (int i = 0; i < 10; i++) {
+        delete students[i];
+    }
+
+    return 0;
+}
+
+Enter details for 10 students:
+
+Student 1:
+Enter name: Alice
+Enter class: 10A
+
+Student 2:
+Enter name: Bob
+Enter class: 10B
+
+Student 3:
+Enter name: Charlie
+Enter class: 10C
+
+Student 4:
+Enter name: Diana
+Enter class: 10A
+
+Student 5:
+Enter name: Ethan
+Enter class: 10B
+
+Student 6:
+Enter name: Fiona
+Enter class: 10C
+
+Student 7:
+Enter name: George
+Enter class: 10A
+
+Student 8:
+Enter name: Hannah
+Enter class: 10B
+
+Student 9:
+Enter name: Ian
+Enter class: 10C
+
+Student 10:
+Enter name: Julia
+Enter class: 10A
+
+=== All Students ===
+Roll No: 1, Name: Alice, Class: 10A
+Roll No: 2, Name: Bob, Class: 10B
+Roll No: 3, Name: Charlie, Class: 10C
+Roll No: 4, Name: Diana, Class: 10A
+Roll No: 5, Name: Ethan, Class: 10B
+Roll No: 6, Name: Fiona, Class: 10C
+Roll No: 7, Name: George, Class: 10A
+Roll No: 8, Name: Hannah, Class: 10B
+Roll No: 9, Name: Ian, Class: 10C
+Roll No: 10, Name: Julia, Class: 10A
+</pre>
+<h2>Program 24</h2>
+<pre>
+// Create a class showing the area of circle and rectangle by method overloading.
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    float area(float length, float breadth) {
+        return length * breadth;
+    }
+
+    float area(float radius) {
+        return 3.14159 * radius * radius;
+    }
+};
+
+int main() {
+    Shape s;
+
+    cout << "Area of Rectangle (10 x 5): " << s.area(10, 5) << endl;
+    cout << "Area of Circle (radius 7): " << s.area(7) << endl;
+
+    return 0;
+}
+
+
+Output
+Area of Rectangle (10 x 5): 50
+Area of Circle (radius 7): 153.938
+</pre>
+<h2>Program 25</h2>
+<pre>
+    // Write a C++ program to create a class called Person with private instance variables name, age. and country. Provide public getter and setter methods to access and modify these variables.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Person {
+private:
+    char name[50];
+    int age;
+    char country[50];
+
+public:
+    void setName(char n[]) {
+        strcpy(name, n);
+    }
+
+    char* getName() {
+        return name;
+    }
+
+    void setAge(int a) {
+        age = a;
+    }
+
+    int getAge() {
+        return age;
+    }
+
+    void setCountry(char c[]) {
+        strcpy(country, c);
+    }
+
+    char* getCountry() {
+        return country;
+    }
+};
+
+int main() {
+    Person p;
+
+    p.setName("John");
+    p.setAge(30);
+    p.setCountry("USA");
+
+    cout << "Name: " << p.getName() << endl;
+    cout << "Age: " << p.getAge() << endl;
+    cout << "Country: " << p.getCountry() << endl;
+
+    p.setAge(31);
+    cout << "\nUpdated Age: " << p.getAge() << endl;
+
+    return 0;
+}
+
+
+Output
+Name: John
+Age: 30
+Country: USA
+
+Updated Age: 31
+</pre>
+<h2>Program 26</h2>
+<pre>
+    // Write a C++ program to create a class called BankAccount with private instance variables accountNumber and balance. Provide public getter and setter methods to access and modify these variables.
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+private:
+    int accountNumber;
+    float balance;
+
+public:
+    void setAccountNumber(int acc) {
+        accountNumber = acc;
+    }
+
+    int getAccountNumber() {
+        return accountNumber;
+    }
+
+    void setBalance(float bal) {
+        balance = bal;
+    }
+
+    float getBalance() {
+        return balance;
+    }
+};
+
+int main() {
+    BankAccount acc;
+
+    acc.setAccountNumber(12345);
+    acc.setBalance(10000);
+
+    cout << "Account Number: " << acc.getAccountNumber() << endl;
+    cout << "Balance: Rs. " << acc.getBalance() << endl;
+
+    acc.setBalance(15000);
+    cout << "\nUpdated Balance: Rs. " << acc.getBalance() << endl;
+
+    return 0;
+}
+
+
+Output
+Account Number: 12345
+Balance: Rs. 10000
+
+Updated Balance: Rs. 15000
+</pre>
+<h2>Program 27</h2>
+<pre>
+    // Write a C++ program to create a class called Rectangle with private instance variables length and width. Provide public getter and setter methods to access and modify these variables.
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+private:
+    int length;
+    int width;
+
+public:
+    void setLength(int l) {
+        length = l;
+    }
+
+    int getLength() {
+        return length;
+    }
+
+    void setWidth(int w) {
+        width = w;
+    }
+
+    int getWidth() {
+        return width;
+    }
+};
+
+int main() {
+    Rectangle r;
+
+    r.setLength(10);
+    r.setWidth(5);
+
+    cout << "Length: " << r.getLength() << endl;
+    cout << "Width: " << r.getWidth() << endl;
+
+    r.setLength(15);
+    cout << "\nUpdated Length: " << r.getLength() << endl;
+
+    return 0;
+}
+
+
+Output
+Account Number: 12345
+Balance: Rs. 10000
+
+Updated Balance: Rs. 15000
+</pre>
+<h2>Program 28</h2>
+<pre>
+  // Write a C++ program to create a class called Employee with private instance variables employee_id, employee_name, and employee_salary. Provide public getter and setter methods to access and modify the id and name variables, but provide a getter method for the salary variable that returns a formatted string.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Employee {
+private:
+    int employee_id;
+    char employee_name[50];
+    float employee_salary;
+
+public:
+    void setEmployeeId(int id) {
+        employee_id = id;
+    }
+
+    int getEmployeeId() {
+        return employee_id;
+    }
+
+    void setEmployeeName(char name[]) {
+        strcpy(employee_name, name);
+    }
+
+    char* getEmployeeName() {
+        return employee_name;
+    }
+
+    void setEmployeeSalary(float salary) {
+        employee_salary = salary;
+    }
+
+    char* getEmployeeSalary() {
+        static char salaryStr[50];
+        sprintf(salaryStr, "Rs. %.2f", employee_salary);
+        return salaryStr;
+    }
+};
+
+int main() {
+    Employee e;
+
+    e.setEmployeeId(101);
+    e.setEmployeeName("John Smith");
+    e.setEmployeeSalary(50000);
+
+    cout << "Employee ID: " << e.getEmployeeId() << endl;
+    cout << "Employee Name: " << e.getEmployeeName() << endl;
+    cout << "Employee Salary: " << e.getEmployeeSalary() << endl;
+
+    return 0;
+}
+
+
+Output
+Employee ID: 101
+Employee Name: John Smith
+Employee Salary: Rs. 50000.00
+</pre>
+<h2>Program 29</h2>
+<pre>
+  // Write a C++ program to create a class called Circle with a private instance variable radius. Provide public getter and setter methods to access and modify the radius variable. However, provide two methods called calculateArea() and calculatePerimeter() that return the calculated area and perimeter based on the current radius value.
+#include <iostream>
+using namespace std;
+
+class Circle {
+private:
+    float radius;
+
+public:
+    void setRadius(float r) {
+        radius = r;
+    }
+
+    float getRadius() {
+        return radius;
+    }
+
+    float calculateArea() {
+        return 3.14159 * radius * radius;
+    }
+
+    float calculatePerimeter() {
+        return 2 * 3.14159 * radius;
+    }
+};
+
+int main() {
+    Circle c;
+
+    c.setRadius(5);
+
+    cout << "Radius: " << c.getRadius() << endl;
+    cout << "Area: " << c.calculateArea() << endl;
+    cout << "Perimeter: " << c.calculatePerimeter() << endl;
+
+    c.setRadius(10);
+    cout << "\nUpdated Radius: " << c.getRadius() << endl;
+    cout << "New Area: " << c.calculateArea() << endl;
+    cout << "New Perimeter: " << c.calculatePerimeter() << endl;
+
+    return 0;
+}
+
+
+Output
+Radius: 5
+Area: 78.5398
+Perimeter: 31.4159
+
+Updated Radius: 10
+New Area: 314.159
+New Perimeter: 62.8318
+</pre>
+<h2>Program 30</h2>
+<pre>
+ // Write a C++ program to create a class called Car with private instance variables company_name, model_name, year, and mileage. Provide public getter and setter methods to access and modify the company_name, model_name, and year variables. However, only provide a getter method for the mileage variable.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Car {
+private:
+    char company_name[50];
+    char model_name[50];
+    int year;
+    float mileage;  
+
+public:
+    Car(float m = 15.5) {  
+        mileage = m;
+    }
+
+    void setCompanyName(char name[]) {
+        strcpy(company_name, name);
+    }
+
+    char* getCompanyName() {
+        return company_name;
+    }
+
+    void setModelName(char model[]) {
+        strcpy(model_name, model);
+    }
+
+    char* getModelName() {
+        return model_name;
+    }
+
+    void setYear(int y) {
+        year = y;
+    }
+
+    int getYear() {
+        return year;
+    }
+
+    float getMileage() {
+        return mileage;
+    }
+};
+
+int main() {
+    Car c(18.2);  
+
+    c.setCompanyName("Toyota");
+    c.setModelName("Camry");
+    c.setYear(2024);
+
+    cout << "Company: " << c.getCompanyName() << endl;
+    cout << "Model: " << c.getModelName() << endl;
+    cout << "Year: " << c.getYear() << endl;
+    cout << "Mileage: " << c.getMileage() << " km/l" << endl;
+
+    return 0;
+}
+
+Output
+Company: Toyota
+Model: Camry
+Year: 2024
+Mileage: 18.2 km/l
+</pre>
+<h2>Program 31</h2>
+<pre>
+    // Write a C++ program to create a class called Student with private instance variables student_id, student_name, and grades. Provide public getter and setter methods to access and modify the student_id and student_name variables. However, provide a method called addGrade() that allows adding a grade to the grades variable while performing additional validation.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Student {
+private:
+    int student_id;
+    char student_name[50];
+    int grades[10];
+    int gradeCount;
+
+public:
+    Student() {
+        gradeCount = 0;
+    }
+
+    void setStudentId(int id) {
+        student_id = id;
+    }
+
+    int getStudentId() {
+        return student_id;
+    }
+
+    void setStudentName(char name[]) {
+        strcpy(student_name, name);
+    }
+
+    char* getStudentName() {
+        return student_name;
+    }
+
+    void addGrade(int grade) {
+        if (grade >= 0 && grade <= 100 && gradeCount < 10) {
+            grades[gradeCount++] = grade;
+            cout << "Grade " << grade << " added successfully!" << endl;
+        } else if (grade < 0 || grade > 100) {
+            cout << "Invalid grade! Must be between 0 and 100." << endl;
+        } else {
+            cout << "Cannot add more grades!" << endl;
+        }
+    }
+
+    void displayGrades() {
+        cout << "Grades for " << student_name << ":" << endl;
+        for (int i = 0; i < gradeCount; i++) {
+            cout << "Grade " << i + 1 << ": " << grades[i] << endl;
+        }
+    }
+};
+
+int main() {
+    Student s;
+
+    s.setStudentId(1);
+    s.setStudentName("Alice");
+
+    cout << "Student ID: " << s.getStudentId() << endl;
+    cout << "Student Name: " << s.getStudentName() << endl;
+
+    s.addGrade(85);
+    s.addGrade(90);
+    s.addGrade(78);
+    s.addGrade(105);
+
+    s.displayGrades();
+
+    return 0;
+}
+
+
+Output
+Student ID: 1
+Student Name: Alice
+Grade 85 added successfully!
+Grade 90 added successfully!
+Grade 78 added successfully!
+Invalid grade! Must be between 0 and 100.
+Grades for Alice:
+Grade 1: 85
+Grade 2: 90
+Grade 3: 78
+</pre>
+<a href="index.html">Back to Home</a>
+</body>
+</html>

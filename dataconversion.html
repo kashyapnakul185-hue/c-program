@@ -1,0 +1,506 @@
+<html>
+<head><style> body { font-family: Arial, sans-serif; background-color: #f4f6f8; margin: 20px; line-height: 1.6; }
+ h1 { text-align: center; color: #2c3e50; background-color: #dfe6e9; padding: 10px; border-radius: 8px; } 
+ h2 { color: #0984e3; border-left: 5px solid #0984e3; padding-left: 10px; } 
+ pre { background-color: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; overflow-x: auto; } 
+ a { display: block; width: 150px; text-align: center; margin: 20px auto; padding: 10px; text-decoration: none; background-color: #0984e3; color: white; border-radius: 6px; } 
+ a:hover { background-color: #0652DD; } </style>
+    <title>Basics of C++</title>
+</head>
+<body>
+<h1 style="text-align:center">Data Coverstion</h1>
+<h2>Program 1</h2>
+<pre>
+//C++ Program to convert String to int
+   #include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "12345";
+    int num = stoi(str);
+
+    cout << "String: " << str << endl;
+    cout << "Integer: " << num << endl;
+    cout << "String + 100 = " << num + 100 << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+String: 12345
+Integer: 12345
+String + 100 = 12445
+</pre>
+<h2>Program 2</h2>
+<pre>
+//C++ Program to convert int to String
+  #include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int num = 12345;
+    string str = to_string(num);
+
+    cout << "Integer: " << num << endl;
+    cout << "String: " << str << endl;
+    cout << "String length: " << str.length() << endl;
+
+    return 0;
+}
+ 
+OUTPUT
+Integer: 12345
+String: 12345
+String length: 5
+</pre>
+<h2>Program 3</h2>
+<pre>
+// C++ Program to convert String to long
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "9876543210";
+    long num = stol(str);
+
+    cout << "String: " << str << endl;
+    cout << "Long: " << num << endl;
+    cout << "Long + 1000 = " << num + 1000 << endl;
+
+    return 0;
+}
+
+OUTPUT
+String: 9876543210
+Long: 9876543210
+Long + 1000 = 9876544210
+</pre>
+<h2>Program 4</h2>
+<pre>// C++ Program to convert long to String
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    long num = 9876543210L;
+    string str = to_string(num);
+
+    cout << "Long: " << num << endl;
+    cout << "String: " << str << endl;
+
+    return 0;
+}
+
+OUTPUT
+Long: 9876543210
+String: 9876543210
+</pre>
+<h2>Program 5</h2>
+<pre>
+ // C++ Program to convert String to float
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "3.14159";
+    float num = stof(str);
+
+    cout << "String: " << str << endl;
+    cout << "Float: " << num << endl;
+    cout << "Float * 2 = " << num * 2 << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+String: 3.14159
+Float: 3.14159
+Float * 2 = 6.28318
+</pre>
+<h2>Program 6</h2>
+<pre>
+ //C++ Program to convert float to String
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    float num = 3.14159f;
+    string str = to_string(num);
+
+    cout << "Float: " << num << endl;
+    cout << "String: " << str << endl;
+
+    return 0;
+}
+
+OUTPUT
+Float: 3.14159
+String: 3.141590
+</pre>
+<h2>Program 7</h2>
+<pre>
+    // C++ Program to convert String to double
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str = "3.14159265358979";
+    double num = stod(str);
+
+    cout << "String: " << str << endl;
+    cout << "Double: " << num << endl;
+    cout << "Double * 2 = " << num * 2 << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+String: 3.14159265358979
+Double: 3.14159
+Double * 2 = 6.28319
+</pre>
+<h2>Program 8</h2>
+<pre>
+    //C++ Program to convert double to String
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    double num = 3.14159265358979;
+    string str = to_string(num);
+
+    cout << "Double: " << num << endl;
+    cout << "String: " << str << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+Double: 3.14159
+String: 3.141593
+</pre>
+<h2>Program 9</h2>
+<pre>
+//C++ Program to convert char to int
+#include <iostream>
+using namespace std;
+
+int main() {
+    char ch = 'A';
+    int num = (int)ch;
+
+    cout << "Character: " << ch << endl;
+    cout << "Integer (ASCII value): " << num << endl;
+
+    char ch2 = '5';
+    int num2 = ch2 - '0';
+    cout << "\nCharacter '5' to Integer: " << num2 << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+Character: A
+Integer (ASCII value): 65
+
+Character '5' to Integer: 5
+</pre>
+<h2>Program 10</h2>
+<pre>//C++ Program to convert int to char
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num = 65;
+    char ch = (char)num;
+
+    cout << "Integer: " << num << endl;
+    cout << "Character: " << ch << endl;
+
+    int num2 = 5;
+    char ch2 = num2 + '0';
+    cout << "\nInteger 5 to Character: " << ch2 << endl;
+
+    return 0;
+}
+
+OUTPUT
+Integer: 65
+Character: A
+
+Integer 5 to Character: 5
+</pre>
+<h2>Program 11</h2>
+<pre>
+    // C++ Program to convert Binary to Decimal
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int binaryToDecimal(long long binary) {
+    int decimal = 0;
+    int i = 0;
+
+    while (binary != 0) {
+        int remainder = binary % 10;
+        decimal += remainder * pow(2, i);
+        binary /= 10;
+        i++;
+    }
+
+    return decimal;
+}
+
+int main() {
+    long long binary;
+    cout << "Enter binary number: ";
+    cin >> binary;
+
+    int decimal = binaryToDecimal(binary);
+
+    cout << "Binary: " << binary << endl;
+    cout << "Decimal: " << decimal << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+Enter binary number: 1011
+
+Binary: 1011
+Decimal: 11
+</pre>
+<h2>Program 12</h2>
+<pre>
+    //C++ Program to convert Decimal to Binary
+#include <iostream>
+using namespace std;
+
+void decimalToBinary(int n) {
+    int binary[32];
+    int i = 0;
+
+    while (n > 0) {
+        binary[i] = n % 2;
+        n = n / 2;
+        i++;
+    }
+
+    cout << "Binary: ";
+    for (int j = i - 1; j >= 0; j--) {
+        cout << binary[j];
+    }
+    cout << endl;
+}
+
+int main() {
+    int decimal;
+    cout << "Enter decimal number: ";
+    cin >> decimal;
+
+    cout << "Decimal: " << decimal << endl;
+    decimalToBinary(decimal);
+
+    return 0;
+}
+
+
+OUTPUT
+Enter decimal number: 13
+Decimal: 13
+Binary: 1101
+</pre>
+<h2>Program 13</h2>
+<pre>
+ // C++ Program to convert Hex to Decimal
+#include <iostream>
+#include <cstring>
+#include <cmath>
+using namespace std;
+
+int hexCharToInt(char ch) {
+    if (ch >= '0' && ch <= '9')
+        return ch - '0';
+    else if (ch >= 'A' && ch <= 'F')
+        return ch - 'A' + 10;
+    else if (ch >= 'a' && ch <= 'f')
+        return ch - 'a' + 10;
+    return 0;
+}
+
+int hexToDecimal(char hex[]) {
+    int decimal = 0;
+    int len = strlen(hex);
+    int base = 1;
+
+    for (int i = len - 1; i >= 0; i--) {
+        decimal += hexCharToInt(hex[i]) * base;
+        base *= 16;
+    }
+
+    return decimal;
+}
+
+int main() {
+    char hex[20];
+    cout << "Enter hexadecimal number: ";
+    cin >> hex;
+
+    int decimal = hexToDecimal(hex);
+
+    cout << "Hexadecimal: " << hex << endl;
+    cout << "Decimal: " << decimal << endl;
+
+    return 0;
+}
+
+OUTPUT
+Enter hexadecimal number: 1A
+
+Hexadecimal: 1A
+Decimal: 26
+</pre>
+<h2>Program 14</h2>
+<pre>
+   // C++ Program to convert Decimal to Hex
+#include <iostream>
+using namespace std;
+
+void decimalToHex(int n) {
+    char hex[20];
+    int i = 0;
+
+    while (n != 0) {
+        int remainder = n % 16;
+
+        if (remainder < 10)
+            hex[i++] = remainder + '0';
+        else
+            hex[i++] = remainder - 10 + 'A';
+
+        n = n / 16;
+    }
+
+    cout << "Hexadecimal: ";
+    for (int j = i - 1; j >= 0; j--) {
+        cout << hex[j];
+    }
+    cout << endl;
+}
+
+int main() {
+    int decimal;
+    cout << "Enter decimal number: ";
+    cin >> decimal;
+
+    cout << "Decimal: " << decimal << endl;
+    decimalToHex(decimal);
+
+    return 0;
+}
+
+OUTPUT
+Enter decimal number: 26
+
+Decimal: 26
+Hexadecimal: 1A
+</pre>
+<h2>Program 15</h2>
+<pre>
+ // C++ Program to convert Octal to Decimal
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int octalToDecimal(int octal) {
+    int decimal = 0;
+    int i = 0;
+
+    while (octal != 0) {
+        int digit = octal % 10;
+        decimal += digit * pow(8, i);
+        octal /= 10;
+        i++;
+    }
+
+    return decimal;
+}
+
+int main() {
+    int octal;
+    cout << "Enter octal number: ";
+    cin >> octal;
+
+    int decimal = octalToDecimal(octal);
+
+    cout << "Octal: " << octal << endl;
+    cout << "Decimal: " << decimal << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+Enter octal number: 17
+
+Octal: 17
+Decimal: 15
+</pre>
+<h2>Program 16</h2>
+<pre>
+ //C++ Program to convert Decimal to Octal
+#include <iostream>
+using namespace std;
+
+void decimalToOctal(int n) {
+    int octal[20];
+    int i = 0;
+
+    while (n > 0) {
+        octal[i] = n % 8;
+        n = n / 8;
+        i++;
+    }
+
+    cout << "Octal: ";
+    for (int j = i - 1; j >= 0; j--) {
+        cout << octal[j];
+    }
+    cout << endl;
+}
+
+int main() {
+    int decimal;
+    cout << "Enter decimal number: ";
+    cin >> decimal;
+
+    cout << "Decimal: " << decimal << endl;
+    decimalToOctal(decimal);
+
+    return 0;
+}
+
+
+OUTPUT
+Enter decimal number: 15
+
+Decimal: 15
+Octal: 17
+</pre>
+<a href="index.html">Back to Home</a>
+</body>
+</html>

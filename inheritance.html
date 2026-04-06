@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+<head><style> body { font-family: Arial, sans-serif; background-color: #f4f6f8; margin: 20px; line-height: 1.6; }
+ h1 { text-align: center; color: #2c3e50; background-color: #dfe6e9; padding: 10px; border-radius: 8px; } 
+ h2 { color: #0984e3; border-left: 5px solid #0984e3; padding-left: 10px; } 
+ pre { background-color: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; overflow-x: auto; } 
+ a { display: block; width: 150px; text-align: center; margin: 20px auto; padding: 10px; text-decoration: none; background-color: #0984e3; color: white; border-radius: 6px; } 
+ a:hover { background-color: #0652DD; } </style>
+    <title>Basics of C++</title>
+</head>
+<body>
+<h1 style="text-align:center">Inheritance</h1>
+<h2>Program 1</h2>
+<pre>
+  //Write a C++ program to create a class called Animal with a method called makeSound(). Create a derived class called Cat that overrides the makeSound() method to bark.
+
+  #include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    void makeSound() {
+        cout << "Animal makes a sound" << endl;
+    }
+};
+
+class Cat : public Animal {
+public:
+    void makeSound() {
+        cout << "Cat says: Meow!" << endl;
+    }
+};
+
+int main() {
+    Animal animal;
+    Cat cat;
+
+    animal.makeSound();
+    cat.makeSound();
+
+    return 0;
+}
+
+
+OUTPUT
+Animal makes a sound
+Cat says: Meow!
+</pre>
+<h2>Program 2</h2>
+<pre>
+  //Write a C++ program to create a class called Vehicle with a method called drive(). Create a derived class called Car that overrides the drive() method to print "Repairing a car".
+
+    #include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    void drive() {
+        cout << "Driving a vehicle" << endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    void drive() {
+        cout << "Repairing a car" << endl;
+    }
+};
+
+int main() {
+    Vehicle vehicle;
+    Car car;
+
+    vehicle.drive();
+    car.drive();
+
+    return 0;
+}
+
+
+OUTPUT
+Driving a vehicle
+Repairing a car
+</pre>
+<h2>Program 3</h2>
+<pre>
+//Write a C++ program to create a class called Shape with a method called getArea(). Create a derived class called Rectangle that overrides the getArea() method to calculate the area of a rectangle.
+ 
+    #include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual float getArea() {
+        return 0;
+    }
+};
+
+class Rectangle : public Shape {
+private:
+    float length, width;
+public:
+    Rectangle(float l, float w) {
+        length = l;
+        width = w;
+    }
+
+    float getArea() {
+        return length * width;
+    }
+};
+
+int main() {
+    Shape shape;
+    Rectangle rect(10, 5);
+
+    cout << "Shape Area: " << shape.getArea() << endl;
+    cout << "Rectangle Area: " << rect.getArea() << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+Shape Area: 0
+Rectangle Area: 50
+</pre>
+<h2>Program 4</h2>
+<pre>
+//Write a C++ program to create a class called Employee with methods called work() and getSalary(). Create a derived class called HRManager that overrides the work() method and adds a new method called addEmployee().
+
+    #include <iostream>
+#include <cstring>
+using namespace std;
+
+class Employee {
+public:
+    void work() {
+        cout << "Employee is working" << endl;
+    }
+
+    float getSalary() {
+        return 50000;
+    }
+};
+
+class HRManager : public Employee {
+public:
+    void work() {
+        cout << "HR Manager is managing employees" << endl;
+    }
+
+    void addEmployee(char name[]) {
+        cout << "Employee " << name << " added to the company" << endl;
+    }
+};
+
+int main() {
+    Employee emp;
+    HRManager hr;
+
+    emp.work();
+    cout << "Employee Salary: Rs. " << emp.getSalary() << endl;
+
+    hr.work();
+    hr.addEmployee("John Smith");
+
+    return 0;
+}
+
+
+OUTPUT
+Employee is working
+Employee Salary: Rs. 50000
+HR Manager is managing employees
+Employee John Smith added to the company
+</pre>
+<h2>Program 5</h2>
+<pre>
+//Write a C++ program to create a class known as "BankAccount" with methods called deposit() and withdraw(). Create a derived class called SavingsAccount that overrides the withdraw() method to prevent withdrawals if the account balance falls below one hundred.
+
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+protected:
+    float balance;
+public:
+    BankAccount(float initial = 0) {
+        balance = initial;
+    }
+
+    void deposit(float amount) {
+        balance += amount;
+        cout << "Deposited Rs. " << amount << endl;
+    }
+
+    void withdraw(float amount) {
+        if (amount <= balance) {
+            balance -= amount;
+            cout << "Withdrew Rs. " << amount << endl;
+        } else {
+            cout << "Insufficient balance!" << endl;
+        }
+    }
+
+    void displayBalance() {
+        cout << "Balance: Rs. " << balance << endl;
+    }
+};
+
+class SavingsAccount : public BankAccount {
+public:
+    SavingsAccount(float initial = 0) : BankAccount(initial) {}
+
+    void withdraw(float amount) {
+        if (balance - amount < 100) {
+            cout << "Cannot withdraw! Balance must not fall below Rs. 100" << endl;
+        } else {
+            balance -= amount;
+            cout << "Withdrew Rs. " << amount << endl;
+        }
+    }
+};
+
+int main() {
+    SavingsAccount acc(500);
+
+    acc.displayBalance();
+    acc.withdraw(300);
+    acc.displayBalance();
+
+    acc.withdraw(200);
+    acc.displayBalance();
+
+    return 0;
+}
+
+
+OUTPUT
+Balance: Rs. 500
+Withdrew Rs. 300
+Balance: Rs. 200
+Cannot withdraw! Balance must not fall below Rs. 100
+Balance: Rs. 200
+</pre>
+<h2>Program 6</h2>
+<pre>
+//Write a C++ program to create a class called Animal with a method named move(). Create a derived class called Cheetah that overrides the move() method to run.
+
+  #include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    void move() {
+        cout << "Animal is moving" << endl;
+    }
+};
+
+class Cheetah : public Animal {
+public:
+    void move() {
+        cout << "Cheetah is running at 100 km/h!" << endl;
+    }
+};
+
+int main() {
+    Animal animal;
+    Cheetah cheetah;
+
+    animal.move();
+    cheetah.move();
+
+    return 0;
+}
+
+
+OUTPUT
+Animal is moving
+Cheetah is running at 100 km/h!
+</pre>
+<h2>Program 7</h2>
+<pre>
+//Write a C++ program to create a class known as Person with methods called getFirstName() and getLastName(). Create a derived class called Employee that adds a new method named getEmployeeId() and overrides the getLastName() method to include the employee's job title
+
+  #include <iostream>
+#include <cstring>
+using namespace std;
+
+class Person {
+protected:
+    char firstName[50];
+    char lastName[50];
+
+public:
+    Person(char fn[], char ln[]) {
+        strcpy(firstName, fn);
+        strcpy(lastName, ln);
+    }
+
+    char* getFirstName() {
+        return firstName;
+    }
+
+    virtual char* getLastName() {
+        return lastName;
+    }
+};
+
+class Employee : public Person {
+private:
+    int employeeId;
+    char jobTitle[50];
+
+public:
+    Employee(char fn[], char ln[], int id, char jt[]) : Person(fn, ln) {
+        employeeId = id;
+        strcpy(jobTitle, jt);
+    }
+
+    int getEmployeeId() {
+        return employeeId;
+    }
+
+    char* getLastName() {
+        static char fullName[100];
+        sprintf(fullName, "%s (%s)", lastName, jobTitle);
+        return fullName;
+    }
+};
+
+int main() {
+    Employee emp("John", "Smith", 101, "Manager");
+
+    cout << "First Name: " << emp.getFirstName() << endl;
+    cout << "Last Name: " << emp.getLastName() << endl;
+    cout << "Employee ID: " << emp.getEmployeeId() << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+First Name: John
+Last Name: Smith (Manager)
+Employee ID: 101
+</pre>
+<h2>Program 8</h2>
+<pre>
+//Write a C++ program to create a class called Shape with methods called getPerimeter() and getArea(). Create a derived class called Circle that overrides the getPerimeter() and getArea() methods to calculate the area and perimeter of a circle.
+
+ #include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual float getPerimeter() {
+        return 0;
+    }
+
+    virtual float getArea() {
+        return 0;
+    }
+};
+
+class Circle : public Shape {
+private:
+    float radius;
+public:
+    Circle(float r) {
+        radius = r;
+    }
+
+    float getPerimeter() {
+        return 2 * 3.14159 * radius;
+    }
+
+    float getArea() {
+        return 3.14159 * radius * radius;
+    }
+};
+
+int main() {
+    Circle c(7);
+
+    cout << "Circle Perimeter: " << c.getPerimeter() << endl;
+    cout << "Circle Area: " << c.getArea() << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+Circle Perimeter: 43.9823
+Circle Area: 153.938
+</pre>
+<h2>Program 9</h2>
+<pre>
+//Write a C++ program to create a vehicle class hierarchy. The base class should be Vehicle, with derived classes Truck, Car and Motorcycle. Each derived class should have properties such as make, model, year, and fuel type. Implement methods for calculating fuel efficiency, distance traveled, and maximum speed.
+
+  #include <iostream>
+#include <cstring>
+using namespace std;
+
+class Vehicle {
+protected:
+    char make[50];
+    char model[50];
+    int year;
+    char fuelType[20];
+
+public:
+    Vehicle(char m[], char md[], int y, char f[]) {
+        strcpy(make, m);
+        strcpy(model, md);
+        year = y;
+        strcpy(fuelType, f);
+    }
+
+    virtual float fuelEfficiency() = 0;
+    virtual float distanceTraveled(float hours) = 0;
+    virtual float maxSpeed() = 0;
+
+    void display() {
+        cout << make << " " << model << " (" << year << ") - " << fuelType << endl;
+    }
+};
+
+class Car : public Vehicle {
+private:
+    float efficiency;
+    float speed;
+public:
+    Car(char m[], char md[], int y, char f[], float eff, float spd)
+        : Vehicle(m, md, y, f), efficiency(eff), speed(spd) {}
+
+    float fuelEfficiency() {
+        return efficiency;
+    }
+
+    float distanceTraveled(float hours) {
+        return speed * hours;
+    }
+
+    float maxSpeed() {
+        return speed;
+    }
+};
+
+class Truck : public Vehicle {
+private:
+    float efficiency;
+    float speed;
+    float capacity;
+public:
+    Truck(char m[], char md[], int y, char f[], float eff, float spd, float cap)
+        : Vehicle(m, md, y, f), efficiency(eff), speed(spd), capacity(cap) {}
+
+    float fuelEfficiency() {
+        return efficiency;
+    }
+
+    float distanceTraveled(float hours) {
+        return speed * hours;
+    }
+
+    float maxSpeed() {
+        return speed;
+    }
+};
+
+class Motorcycle : public Vehicle {
+private:
+    float efficiency;
+    float speed;
+public:
+    Motorcycle(char m[], char md[], int y, char f[], float eff, float spd)
+        : Vehicle(m, md, y, f), efficiency(eff), speed(spd) {}
+
+    float fuelEfficiency() {
+        return efficiency;
+    }
+
+    float distanceTraveled(float hours) {
+        return speed * hours;
+    }
+
+    float maxSpeed() {
+        return speed;
+    }
+};
+
+int main() {
+    Car car("Toyota", "Camry", 2024, "Petrol", 15.5, 180);
+    Truck truck("Volvo", "FH16", 2023, "Diesel", 8.2, 120, 40);
+    Motorcycle bike("Harley", "Iron 883", 2024, "Petrol", 22.0, 160);
+
+    cout << "=== Car ===" << endl;
+    car.display();
+    cout << "Fuel Efficiency: " << car.fuelEfficiency() << " km/l" << endl;
+    cout << "Distance in 2 hours: " << car.distanceTraveled(2) << " km" << endl;
+    cout << "Max Speed: " << car.maxSpeed() << " km/h" << endl;
+
+    cout << "\n=== Truck ===" << endl;
+    truck.display();
+    cout << "Fuel Efficiency: " << truck.fuelEfficiency() << " km/l" << endl;
+    cout << "Distance in 2 hours: " << truck.distanceTraveled(2) << " km" << endl;
+    cout << "Max Speed: " << truck.maxSpeed() << " km/h" << endl;
+
+    cout << "\n=== Motorcycle ===" << endl;
+    bike.display();
+    cout << "Fuel Efficiency: " << bike.fuelEfficiency() << " km/l" << endl;
+    cout << "Distance in 2 hours: " << bike.distanceTraveled(2) << " km" << endl;
+    cout << "Max Speed: " << bike.maxSpeed() << " km/h" << endl;
+
+    return 0;
+}
+
+
+OUTPUT
+=== Car ===
+Toyota Camry (2024) - Petrol
+Fuel Efficiency: 15.5 km/l
+Distance in 2 hours: 360 km
+Max Speed: 180 km/h
+
+=== Truck ===
+Volvo FH16 (2023) - Diesel
+Fuel Efficiency: 8.2 km/l
+Distance in 2 hours: 240 km
+Max Speed: 120 km/h
+
+=== Motorcycle ===
+Harley Iron 883 (2024) - Petrol
+Fuel Efficiency: 22 km/l
+Distance in 2 hours: 320 km
+Max Speed: 160 km/h
+</pre>
+<h2>Program 10</h2>
+<pre>
+//Write a C++ program that creates a class hierarchy for employees of a company. The base class should be Employee, with derived classes Manager, Developer, and Programmer. Each derived class should have properties such as name, address, salary, and job title. Implement methods for calculating bonuses, generating performance reports, and managing projects.
+
+  #include <iostream>
+#include <cstring>
+using namespace std;
+
+class Employee {
+protected:
+    char name[50];
+    char address[100];
+    float salary;
+    char jobTitle[50];
+
+public:
+    Employee(char n[], char a[], float s, char jt[]) {
+        strcpy(name, n);
+        strcpy(address, a);
+        salary = s;
+        strcpy(jobTitle, jt);
+    }
+
+    virtual float calculateBonus() = 0;
+    virtual void performanceReport() = 0;
+    virtual void manageProjects() = 0;
+
+    void display() {
+        cout << "Name: " << name << ", Title: " << jobTitle << endl;
+        cout << "Address: " << address << ", Salary: Rs. " << salary << endl;
+    }
+};
+
+class Manager : public Employee {
+private:
+    int projectsManaged;
+public:
+    Manager(char n[], char a[], float s, char jt[], int p)
+        : Employee(n, a, s, jt), projectsManaged(p) {}
+
+    float calculateBonus() {
+        return salary * 0.20;
+    }
+
+    void performanceReport() {
+        cout << "Manager " << name << " has managed " << projectsManaged << " projects successfully." << endl;
+    }
+
+    void manageProjects() {
+        cout << "Manager is overseeing " << projectsManaged << " active projects." << endl;
+    }
+};
+
+class Developer : public Employee {
+private:
+    int projectsCompleted;
+    char programmingLang[50];
+public:
+    Developer(char n[], char a[], float s, char jt[], int p, char pl[])
+        : Employee(n, a, s, jt), projectsCompleted(p) {
+        strcpy(programmingLang, pl);
+    }
+
+    float calculateBonus() {
+        return salary * 0.15;
+    }
+
+    void performanceReport() {
+        cout << "Developer " << name << " has completed " << projectsCompleted << " projects." << endl;
+    }
+
+    void manageProjects() {
+        cout << "Developer is working on projects using " << programmingLang << "." << endl;
+    }
+};
+
+class Programmer : public Employee {
+private:
+    int linesOfCode;
+    char primaryLang[50];
+public:
+    Programmer(char n[], char a[], float s, char jt[], int loc, char pl[])
+        : Employee(n, a, s, jt), linesOfCode(loc) {
+        strcpy(primaryLang, pl);
+    }
+
+    float calculateBonus() {
+        return salary * 0.10;
+    }
+
+    void performanceReport() {
+        cout << "Programmer " << name << " has written " << linesOfCode << " lines of code." << endl;
+    }
+
+    void manageProjects() {
+        cout << "Programmer is coding in " << primaryLang << "." << endl;
+    }
+};
+
+int main() {
+    Manager mgr("Alice Johnson", "123 Main St", 80000, "Senior Manager", 5);
+    Developer dev("Bob Smith", "456 Oak Ave", 60000, "Lead Developer", 12, "Java");
+    Programmer pgm("Carol White", "789 Pine Rd", 45000, "Junior Programmer", 5000, "Python");
+
+    cout << "=== Manager ===" << endl;
+    mgr.display();
+    cout << "Bonus: Rs. " << mgr.calculateBonus() << endl;
+    mgr.performanceReport();
+    mgr.manageProjects();
+
+    cout << "\n=== Developer ===" << endl;
+    dev.display();
+    cout << "Bonus: Rs. " << dev.calculateBonus() << endl;
+    dev.performanceReport();
+    dev.manageProjects();
+
+    cout << "\n=== Programmer ===" << endl;
+    pgm.display();
+    cout << "Bonus: Rs. " << pgm.calculateBonus() << endl;
+    pgm.performanceReport();
+    pgm.manageProjects();
+
+    return 0;
+}
+
+
+OUTPUT
+=== Manager ===
+Name: Alice Johnson, Title: Senior Manager
+Address: 123 Main St, Salary: Rs. 80000
+Bonus: Rs. 16000
+Manager Alice Johnson has managed 5 projects successfully.
+Manager is overseeing 5 active projects.
+
+=== Developer ===
+Name: Bob Smith, Title: Lead Developer
+Address: 456 Oak Ave, Salary: Rs. 60000
+Bonus: Rs. 9000
+Developer Bob Smith has completed 12 projects.
+Developer is working on projects using Java.
+
+=== Programmer ===
+Name: Carol White, Title: Junior Programmer
+Address: 789 Pine Rd, Salary: Rs. 45000
+Bonus: Rs. 4500
+Programmer Carol White has written 5000 lines of code.
+Programmer is coding in Python.
+</pre>
+<a href="index.html">Back to Home</a>
+</body>
+</html>

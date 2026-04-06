@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head><style> body { font-family: Arial, sans-serif; background-color: #f4f6f8; margin: 20px; line-height: 1.6; }
+ h1 { text-align: center; color: #2c3e50; background-color: #dfe6e9; padding: 10px; border-radius: 8px; } 
+ h2 { color: #0984e3; border-left: 5px solid #0984e3; padding-left: 10px; } 
+ pre { background-color: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; overflow-x: auto; } 
+ a { display: block; width: 150px; text-align: center; margin: 20px auto; padding: 10px; text-decoration: none; background-color: #0984e3; color: white; border-radius: 6px; } 
+ a:hover { background-color: #0652DD; } </style>
+    <title>Basics of C++</title>
+</head>
+<body>
+<h1 style="text-align:center">Multi Dimesnsion Array</h1>
+<h2>Program 1</h2>
+<pre><xmp>
+    //Enter two Matrices from user, add the matrices and display the answer?
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int arr2[2][2];
+int add[2][2];
+cout<<"enter first martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr[i][j];
+}
+}
+cout<<"enter second martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr2[i][j];
+}
+}
+cout<<"addition is:  "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+add[i][j]=arr[i][j]+arr2[i][j];
+cout<<add[i][j]<<" ";
+}
+cout<<endl;
+}
+
+    return 0;
+}
+
+OUTPUT
+enter the 4x2 martix 
+enter the elements: 1
+enter the elements: 2
+enter the elements: 3
+enter the elements: 4
+enter the elements: 5
+enter the elements: 6
+enter the elements: 7
+enter the elements: 8
+
+the 4x2 matrix is:
+1 2
+3 4
+5 6
+7 8
+</xmp>
+</pre>
+<h2>Program 2</h2>
+<pre>
+    <xmp>
+   
+  //Enter two Matrices from user, add the matrices and display the answer?
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int arr2[2][2];
+int add[2][2];
+cout<<"enter first martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr[i][j];
+}
+}
+cout<<"enter second martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr2[i][j];
+}
+}
+cout<<"addition is:  "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+add[i][j]=arr[i][j]+arr2[i][j];
+cout<<add[i][j]<<" ";
+}
+cout<<endl;
+}
+
+    return 0;
+} 
+
+OUTPUT
+enter first martix 
+enter the elements: 1
+enter the elements: 2
+enter the elements: 3
+enter the elements: 4
+
+enter second martix 
+enter the elements: 5
+enter the elements: 6
+enter the elements: 7
+enter the elements: 8
+
+addition is:
+6 8
+10 12
+</xmp>
+</pre>
+<h2>Program 3</h2>
+<pre><xmp>
+//Enter two Matrices from user, subtract the matrices and display the answer?
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int arr2[2][2];
+int sub[2][2];
+cout<<"enter first martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr[i][j];
+}
+}
+cout<<"enter second martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr2[i][j];
+}
+}
+cout<<"subtraction is:  "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+sub[i][j]=arr[i][j]-arr2[i][j];
+cout<<sub[i][j]<<" ";
+}
+cout<<endl;
+}
+
+    return 0;
+}
+
+OUTPUT
+enter first martix 
+enter the elements: 8
+enter the elements: 6
+enter the elements: 4
+enter the elements: 2
+
+enter second martix 
+enter the elements: 1
+enter the elements: 2
+enter the elements: 3
+enter the elements: 4
+
+
+subtraction is:
+7 4
+1 -2
+</xmp></pre>
+<h2>Program 4</h2>
+<pre><xmp>
+ //Enter two Matrices from user, multiply the matrices and display the answer?
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int arr2[2][2];
+int mul[2][2];
+cout<<"enter first martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr[i][j];
+}
+}
+cout<<"enter second martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr2[i][j];
+}
+}
+cout<<"multiplication is:  "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+mul[i][j]=arr[i][j]*arr2[i][j];
+cout<<mul[i][j]<<" ";
+}
+cout<<endl;
+}
+
+    return 0;
+}
+
+OUTPUT
+enter first martix 
+enter the elements: 1
+enter the elements: 2
+enter the elements: 3
+enter the elements: 4
+
+enter second martix 
+enter the elements: 5
+enter the elements: 6
+enter the elements: 7
+enter the elements: 8
+
+multiplication is:
+5 12
+21 32
+</xmp></pre>
+<h2>Program 5</h2>
+<pre><xmp>
+   //Enter a Matrix from user, copy it in another matrix of same size?
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int arr2[2][2];
+cout<<"enter first martix "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter the elements: ";
+    cin>>arr[i][j];
+}
+}
+cout<<"copied matrix is:  "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+arr2[i][j]=arr[i][j];
+cout<<arr2[i][j]<<" ";
+}
+cout<<endl;
+}
+
+    return 0;
+} 
+
+OUTPUT
+enter first martix 
+enter the elements: 1
+enter the elements: 2
+enter the elements: 3
+enter the elements: 4
+
+copied matrix is:
+1 2
+3 4
+</xmp></pre>
+<h2>Program 6</h2>
+<pre><xmp>
+ //Enter the Matrix from user, multiply it with a scalar value and display the answer?
+#include<iostream>
+using namespace std;
+int main(){
+int arr[3][3]={0};
+int x;
+cout<<"enter number: ";
+cin>>x;
+for(int i=0;i<3;i++){
+    for(int j=0;j<3;j++){
+        if(arr[i]==arr[j]){
+            arr[i][j]=x;
+        }
+        cout<<arr[i][j]<<" ";
+    }
+    cout<<endl;
+}
+
+    return 0;
+}
+
+OUTPUT
+Enter elements of matrix:
+1 2 3
+4 5 6
+7 8 9
+Enter scalar value: 2
+
+Result matrix:
+2 4 6
+8 10 12
+14 16 18
+</xmp></pre>
+<h2>Program 7</h2>
+<pre><xmp>
+  //Program to determine whether two matrices are equal
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int arr2[2][2];
+int c=0;
+cout<<"enter first matrix: "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter element: ";
+    cin>>arr[i][j]; 
+}
+}
+cout<<"enter second matrix: "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    cout<<"enter element: ";
+    cin>>arr2[i][j]; 
+}
+}
+
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+    if(arr[i][j]==arr2[i][j]){
+     c++;
+    }
+}
+}
+if(c==4){
+    cout<<"both are same";
+}
+else{
+    cout<<"both are not same";
+}
+    return 0;
+}
+
+OUTPUT
+enter first matrix:
+enter element: 1
+enter element: 2
+enter element: 3
+enter element: 4
+
+enter second matrix:
+enter element: 1
+enter element: 2
+enter element: 3
+enter element: 4
+
+both are same
+</xmp></pre>
+<h2>Program 8</h2>
+<pre><xmp>
+ //Program to display the lower triangular matrix
+#include<iostream>
+using namespace std;
+
+int main(){
+    int arr[3][3];
+
+    cout<<"enter the matrix: "<<endl;
+    for(int i=0;i<3;i++){
+        for(int j=0;j<3;j++){
+            cout<<"enter elements: ";
+            cin>>arr[i][j];
+        }
+    }
+
+    cout<<"Lower triangular matrix:\n";
+    for(int i=0;i<3;i++){
+        for(int j=0;j<3;j++){
+            if(j > i)   // elements above diagonal
+                cout<<"0 ";
+            else
+                cout<<arr[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+
+    return 0;
+}
+
+OUTPUT
+enter the matrix:
+1 2 3
+4 5 6
+7 8 9
+
+Lower triangular matrix:
+1 0 0
+4 5 0
+7 8 9
+</xmp></pre>
+<h2>Program 9</h2>
+<pre><xmp>
+    //Program to display the upper triangular matrix
+#include<iostream>
+using namespace std;
+int main(){
+int arr[3][3];
+int x=0;
+cout<<"enter the martrix: "<<endl;
+for(int i=0;i<3;i++){
+    for(int j=0;j<3;j++){
+        cout<<"ënter elements: ";
+        cin>>arr[i][j];
+    }
+}
+for(int i=0;i<3;i++){
+    for(int j=0;j<3;j++){
+        if(arr[i]<arr[j]){
+            arr[i][j]=x;
+        }
+        cout<<arr[i][j]<<" ";
+    }
+    cout<<endl;
+}
+
+    return 0;
+}
+
+OUTPUT
+enter the matrix:
+1 2 3
+4 5 6
+7 8 9
+
+Upper triangular matrix:
+1 2 3
+0 5 6
+0 0 9
+</xmp></pre>
+<h2>Program 10</h2>
+<pre><xmp>
+ //Program to find the frequency of odd & even numbers in the given matrix
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int x=0,y=0;
+cout<<"enter the martrix: "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+        cout<<"enter elements: ";
+        cin>>arr[i][j];
+    }
+}
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+        if((arr[i][j])%2==0){
+            x++;
+        }   
+    }
+} 
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+        if((arr[i][j])%2!=0){
+            y++;
+        }   
+    }
+} 
+ cout<<"frequency of even number in the matrix is: "<<x<<endl;
+  cout<<"frequency of odd number in the matrix is: "<<y<<endl;
+    return 0;
+}
+
+OUTPUT
+enter the matrix:
+enter elements: 1
+enter elements: 2
+enter elements: 3
+enter elements: 4
+
+frequency of even number in the matrix is: 2
+frequency of odd number in the matrix is: 2
+</xmp></pre>
+<h2>Program 11</h2>
+<pre><xmp>
+  //Program to find the sum of each row and each column of a matrix
+#include<iostream>
+using namespace std;
+int main(){
+int arr[2][2];
+int x=0,y=0;
+cout<<"enter the martrix: "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+        cout<<"enter elements: ";
+        cin>>arr[i][j];
+    }
+}
+cout<<"matrix is: "<<endl;
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+        cout<<arr[i][j]<<" ";
+    }
+    cout<<endl;
+}
+for(int i=0;i<2;i++){
+   int j=0;
+        x=x+ arr[i][j];
+    
+} 
+for(int i=0;i<2;i++){
+    for(int j=0;j<2;j++){
+        y=y+arr[i][j];
+    }
+} 
+ cout<<"sum of rows is: "<<x<<endl;
+  cout<<"sum of column is: "<<y<<endl;
+    return 0;
+}
+
+OUTPUT
+enter the matrix:
+1 2
+3 4
+
+matrix is:
+1 2
+3 4
+Sum of row 0 = 3
+Sum of row 1 = 7
+Sum of column 0 = 4
+Sum of column 1 = 6
+</xmp></pre>
+<a href="index.html">Back to Home</a>
+</body>
+</html>

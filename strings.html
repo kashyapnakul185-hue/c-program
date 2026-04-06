@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html>
+<head><style> body { font-family: Arial, sans-serif; background-color: #f4f6f8; margin: 20px; line-height: 1.6; }
+ h1 { text-align: center; color: #2c3e50; background-color: #dfe6e9; padding: 10px; border-radius: 8px; } 
+ h2 { color: #0984e3; border-left: 5px solid #0984e3; padding-left: 10px; } 
+ pre { background-color: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; overflow-x: auto; } 
+ a { display: block; width: 150px; text-align: center; margin: 20px auto; padding: 10px; text-decoration: none; background-color: #0984e3; color: white; border-radius: 6px; } 
+ a:hover { background-color: #0652DD; } </style>
+    <title>Basics of C++</title>
+</head>
+<body>
+<h1 style="text-align:center">Strings</h1>
+<h2>Program 1</h2>
+<pre><xmp>
+  //Program to Swapping Pair of Characters
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    char temp;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(int i=0; str[i]!='\0'; i=i+2)
+    {
+        if(str[i+1]!='\0')
+        {
+            temp = str[i];
+            str[i] = str[i+1];
+            str[i+1] = temp;
+        }
+    }
+
+    cout<<"After swapping: "<<str;
+
+    return 0;
+}  
+
+Output
+Enter string: hello
+After swapping: ehllo
+</xmp></pre>
+<h2>Program 2</h2>
+<pre><xmp>
+  //Program to Check if a String contains only digits?
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, flag = 1;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]<'0' || str[i]>'9')
+        {
+            flag = 0;
+            break;
+        }
+    }
+
+    if(flag == 1)
+        cout<<"Only digits";
+    else
+        cout<<"Not only digits";
+
+    return 0;
+}
+
+Output 
+Enter string: 123456
+Only digits
+</xmp></pre>
+<h2>Program 3</h2>
+<pre><xmp>
+  //Program to remove all occurrences of a given character from input String?
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50], ch;
+    int i, j=0;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Enter character to remove: ";
+    cin>>ch;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i] != ch)
+        {
+            str[j] = str[i];
+            j++;
+        }
+    }
+
+    str[j] = '\0';
+
+    cout<<"After removing: "<<str;
+
+    return 0;
+}
+
+
+Output 
+Enter string: programming
+Enter character to remove: g
+After removing: promramin
+</xmp></pre>
+<h2>Program 4</h2>
+<pre><xmp>
+  //Program to Add Characters to a String
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    char ch;
+    int i;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Enter character: ";
+    cin>>ch;
+
+    for(i=0; str[i] != '\0'; i++)
+    {
+    }
+    str[i] = ch;
+    i++;
+    str[i] = '\0';
+
+    cout<<"New string: "<<str;
+
+    return 0;
+}
+
+
+Output 
+Enter string: hello
+Enter character: x
+New string: hellox
+</xmp></pre>
+<h2>Program 5</h2>
+<pre><xmp>
+ //Program to check whether a string is a Palindrome
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, flag = 1;
+
+    cout<<"Enter string: ";
+    cin>>str;
+    for(i=0; str[i]!='\0'; i++);
+    
+    j = i - 1;
+    for(i=0; i<j; i++, j--)
+    {
+        if(str[i] != str[j])
+        {
+            flag = 0;
+            break;
+        }
+    }
+
+    if(flag==1)
+        cout<<"Palindrome";
+    else
+        cout<<"Not Palindrome";
+
+    return 0;
+}
+
+Output
+Enter string: radar
+
+Palindrome
+</xmp></pre>
+<h2>Program 6</h2>
+<pre><xmp>
+ //Program to Convert Enum to String
+#include<iostream>
+using namespace std;
+
+enum Day { MON, TUE, WED };
+
+int main()
+{
+    int d;
+
+    cout<<"Enter number (0-2): ";
+    cin>>d;
+
+    if(d==0)
+        cout<<"MONDAY";
+    else if(d==1)
+        cout<<"TUESDAY";
+    else if(d==2)
+        cout<<"WEDNESDAY";
+
+    return 0;
+}
+
+Output
+Enter number (0-2): 0
+
+MONDAY
+</xmp></pre>
+<h2>Program 7</h2>
+<pre><xmp>
+  //Program to count number of words in a String?
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 1;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i] != '\0'; i++)
+    {
+        if(str[i] == ' ')
+            count++;
+    }
+
+    cout<<"Number of words: "<<count;
+
+    return 0;
+}
+
+Output
+Enter string: Hello world
+
+Number of words: 2
+</xmp></pre>
+<h2>Program 8</h2>
+<pre><xmp>
+ //Program to count the total number of characters in a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i] != '\0'; i++)
+    {
+        count++;
+    }
+
+    cout<<"Total characters: "<<count;
+
+    return 0;
+}
+
+Output
+Enter string: Hello World
+
+Total characters: 11
+</xmp></pre>
+<h2>Program 9</h2>
+<pre><xmp>
+  //Program to count the total number of punctuation characters exists in a String
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i] != '\0'; i++)
+    {
+        if(str[i]=='.' || str[i]==',' || str[i]=='!' || 
+           str[i]=='?' || str[i]==';' || str[i]==':')
+        {
+            count++;
+        }
+    }
+
+    cout<<"Punctuation count: "<<count;
+
+    return 0;
+}
+
+Output 
+Enter string: Hello, world! How are you?
+
+Punctuation count: 3
+</xmp></pre>
+<h2>Program 10</h2>
+<pre><xmp>
+
+</xmp></pre>
+<h2>Program 11</h2>
+<pre><xmp>
+  //Program to determine whether one string is a rotation of another
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char s1[50], s2[50], temp[100];
+    int i, j, found = 0;
+
+    cout<<"Enter first string: ";
+    cin>>s1;
+
+    cout<<"Enter second string: ";
+    cin>>s2;
+
+    for(i=0; s1[i]!='\0'; i++)
+    {
+        temp[i] = s1[i];
+    }
+
+    for(j=0; s1[j]!='\0'; j++)
+    {
+        temp[i+j] = s1[j];
+    }
+
+    temp[i+j] = '\0';
+    for(i=0; temp[i]!='\0'; i++)
+    {
+        for(j=0; s2[j]!='\0'; j++)
+        {
+            if(temp[i+j] != s2[j])
+                break;
+        }
+
+        if(s2[j]=='\0')
+        {
+            found = 1;
+            break;
+        }
+    }
+
+    if(found==1)
+        cout<<"Rotation";
+    else
+        cout<<"Not Rotation";
+
+    return 0;
+}
+
+Output
+Enter first string: abcd
+Enter second string: cdab
+
+Rotation
+</xmp></pre>
+<h2>Program 12</h2>
+<pre><xmp>
+ //Program to divide a string in 'N' equal parts.
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int n, i, j, len=0;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Enter parts: ";
+    cin>>n;
+
+    for(i=0; str[i]!='\0'; i++)
+        len++;
+
+    if(len % n != 0)
+    {
+        cout<<"Not possible";
+        return 0;
+    }
+
+    int size = len / n;
+
+    for(i=0; i<len; i=i+size)
+    {
+        for(j=0; j<size; j++)
+            cout<<str[i+j];
+
+        cout<<endl;
+    }
+
+    return 0;
+}
+
+Output
+Enter string: HELLOWORLD
+Enter parts: 2
+
+HELLO
+WORLD
+</xmp></pre>
+<h2>Program 13</h2>
+<pre><xmp>
+//Program to find all the permutations of a string
+#include<iostream>
+using namespace std;
+
+void swap(char &a, char &b)
+{
+    char temp = a;
+    a = b;
+    b = temp;
+}
+
+void permute(char str[], int l, int r)
+{
+    int i;
+
+    if(l == r)
+    {
+        cout<<str<<endl;
+        return;
+    }
+
+    for(i = l; i <= r; i++)
+    {
+        swap(str[l], str[i]);
+        permute(str, l+1, r);
+        swap(str[l], str[i]);   
+    }
+}
+
+int main()
+{
+    char str[10];
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    int len = 0;
+    while(str[len] != '\0')
+        len++;
+
+    permute(str, 0, len-1);
+
+    return 0;
+}
+
+
+Output
+Enter string: ABC
+
+ABC
+ACB
+BAC
+BCA
+CBA
+CAB
+</xmp></pre>
+<h2>
+    Program 14
+</h2>
+<pre>
+ <xmp>
+    //Program to find maximum and minimum occurring character in a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, count, max=0, min=100;
+    char maxc, minc;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        if(count > max)
+        {
+            max = count;
+            maxc = str[i];
+        }
+
+        if(count < min)
+        {
+            min = count;
+            minc = str[i];
+        }
+    }
+
+    cout<<"Max char: "<<maxc<<endl;
+    cout<<"Min char: "<<minc;
+
+    return 0;
+}
+
+Output
+Enter string: programming
+
+Max char: r
+Min char: p
+ </xmp>   
+</pre>
+<h2>
+    Program 15
+</h2>
+<pre><xmp>
+ //Program to find Reverse of the string
+#include<iostream>
+#include<cstring>
+
+using namespace std;
+
+int main()
+{
+   
+    char arr[50],str[50];
+    int i,l,j=0;
+    cout<<"Enter a string : ";
+    cin.getline(arr,50);
+    
+    l=strlen(arr);
+    for(i=l-1 ; i>=0 ; i-- )
+    {
+        str[j]=arr[i];
+        j++;
+    }
+    str[j] = '\0'; 
+    cout<<str;
+    return 0;
+}
+
+
+Output
+Enter a string : hello
+
+olleh
+</xmp></pre>
+<h2>Prpgram 16</h2>
+<pre><xmp>
+ //Program to find the duplicate characters in a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Duplicate characters: ";
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        for(j=i+1; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+            {
+                cout<<str[i]<<" ";
+                break;  
+            }
+        }
+    }
+
+    return 0;
+}
+
+Output
+Enter string: programming
+
+Duplicate characters: r o g m
+</xmp></pre>
+<h2>
+    Program 17
+</h2>
+<pre><xmp>
+   //Program to find the frequency of characters
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, count;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        cout<<str[i]<<" = "<<count<<endl;
+    }
+
+    return 0;
+}
+
+Output
+hello
+
+h = 1
+e = 1
+l = 2
+l = 2
+o = 1
+</xmp></pre>
+<h2>
+    Program 18
+</h2>
+<pre><xmp>
+ //Program to find the largest and smallest word in a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i=0, len=0;
+    int max=0, min=100;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+    while(str[i]!='\0')
+    {
+        if(str[i]==' ')
+        {
+            if(len > max) max = len;
+            if(len < min) min = len;
+            len = 0;
+        }
+        else
+        {
+            len++;
+        }
+        i++;
+    }
+
+    if(len > max) max = len;
+    if(len < min) min = len;
+    cout<<"Largest word: ";
+    i=0; len=0;
+    while(str[i]!='\0')
+    {
+        if(str[i]==' ')
+        {
+            if(len == max)
+            {
+                for(int j=i-len; j<i; j++)
+                    cout<<str[j];
+                break;
+            }
+            len=0;
+        }
+        else len++;
+
+        i++;
+    }
+
+    cout<<endl<<"Smallest word: ";
+    i=0; len=0;
+    while(str[i]!='\0')
+    {
+        if(str[i]==' ')
+        {
+            if(len == min)
+            {
+                for(int j=i-len; j<i; j++)
+                    cout<<str[j];
+                break;
+            }
+            len=0;
+        }
+        else len++;
+
+        i++;
+    }
+
+    return 0;
+}
+
+Output
+Enter string: I love programming in C++
+Largest word: programming
+Smallest word: I
+</xmp></pre>
+<h2>Program 19</h2>
+<pre><xmp>
+ //Program to find the longest repeating sequence in a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, count, max = 0;
+    char maxc;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        if(count > max)
+        {
+            max = count;
+            maxc = str[i];
+        }
+    }
+
+    cout<<"Longest repeating character: "<<maxc;
+
+    return 0;
+}
+
+Output
+Enter string: programming
+Longest repeating character: r
+</xmp></pre>
+<h2>
+    Program 20 
+</h2>
+<pre><xmp>
+  //Program to Get a Character From the Given String
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Characters are: ";
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        cout<<str[i]<<"  ";
+    }
+
+    return 0;
+}
+
+Output
+Enter string: hello
+Characters are: h  e  l  l  o  
+</xmp></pre>
+<h2>
+    Program 21
+</h2>
+<pre><xmp>
+  //Program to Insert a string into another string
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char str1[100], str2[50];
+
+    cout<<"Enter first string: ";
+    cin>>str1;
+
+    cout<<"Enter second string: ";
+    cin>>str2;
+
+    strcat(str1, str2);
+
+    cout<<"New string: "<<str1;
+
+    return 0;
+}
+
+Output
+Enter first string: Hello
+Enter second string: World
+New string: HelloWorld
+</xmp></pre>
+<h2>
+    Program 22
+</h2>
+<pre><xmp>
+ //Program to Print a New Line in String (Each word in newline)
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]==' ')
+            cout<<endl;
+        else
+            cout<<str[i];
+    }
+
+    return 0;
+}
+
+Output
+Enter string: I love programming in C++
+I
+love
+programming
+in
+C++
+</xmp></pre>
+<h2>
+    Program 23
+</h2>
+<pre>
+    <xmp>
+   //Program to Print even length words
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i=0, len=0, start=0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    while(str[i] != '\0')
+    {
+        if(str[i] == ' ')
+        {
+            if(len % 2 == 0)
+            {
+                for(int j=start; j<i; j++)
+                    cout<<str[j];
+                cout<<endl;
+            }
+            len = 0;
+            start = i + 1;
+        }
+        else
+        {
+            len++;
+        }
+        i++;
+    }
+
+    if(len % 2 == 0)
+    {
+        for(int j=start; j<i; j++)
+            cout<<str[j];
+    }
+
+    return 0;
+}
+
+Output
+Enter string: I love coding in Cpp
+love
+coding
+Cpp
+    </xmp>
+</pre>
+<h2>
+    Program 24</h2>
+    <pre><xmp>
+    //Program to print smallest and biggest possible palindrome word in a given string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100], word[20];
+    int i=0, j=0;
+
+    char small[20]="", big[20]="";
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    while(1)
+    {
+        if(str[i]!=' ' && str[i]!='\0')
+        {
+            word[j]=str[i];
+            j++;
+        }
+        else
+        {
+            word[j]='\0';
+
+            int len=j, flag=1;
+            for(int k=0; k<len/2; k++)
+            {
+                if(word[k]!=word[len-1-k])
+                    flag=0;
+            }
+
+            if(flag==1 && len>0)
+            {
+                if(small[0]=='\0' || len < strlen(small))
+                    strcpy(small,word);
+
+                if(big[0]=='\0' || len > strlen(big))
+                    strcpy(big,word);
+            }
+
+            j=0;
+
+            if(str[i]=='\0')
+                break;
+        }
+        i++;
+    }
+
+    if(small[0]=='\0')
+        cout<<"No palindrome word";
+    else
+    {
+        cout<<"Smallest: "<<small<<endl;
+        cout<<"Biggest: "<<big;
+    }
+
+    return 0;
+}
+
+Output
+Enter string: wow level noon radar test
+Smallest palindrome word: wow
+Biggest palindrome word: level
+    </xmp></pre>
+    <h2>
+        Program 25
+    </h2>
+    <pre>
+        <xmp>
+         //Program to remove all the white spaces from a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    cout<<"New string: ";
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i] != ' ')
+            cout<<str[i];
+    }
+
+    return 0;
+}
+
+Output
+Enter string: I love programming in C++
+New string without spaces: IloveprogramminginC++
+        </xmp>
+    </pre>
+    <h2>
+        Program 26
+    </h2>
+    <pre>
+        <xmp>
+          //Program to replace lower-case characters with upper-case and vice-versa
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i] >= 'a' && str[i] <= 'z')
+            str[i] = str[i] - 32;   
+        else if(str[i] >= 'A' && str[i] <= 'Z')
+            str[i] = str[i] + 32;   
+    }
+
+    cout<<"New string: "<<str;
+
+    return 0;
+}
+
+Output
+Enter string: I love Cpp
+New string: i LOVE cPP
+        </xmp>
+    </pre>
+    <h2>Program 27</h2>
+    <pre><xmp>
+     //Program to replace the spaces of a string with a specific character
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100], ch;
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    cout<<"Enter character: ";
+    cin>>ch;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]==' ')
+            str[i]=ch;
+    }
+
+    cout<<"New string: "<<str;
+
+    return 0;
+}
+
+Output 
+Enter string: I love programming
+Enter character: _
+New string: I_love_programming
+    </xmp></pre>
+    <h2>
+        Program 28
+    </h2>
+    <pre><xmp>
+       //Program to separate the Individual Characters from a String
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        cout<<str[i]<<endl;
+    }
+
+    return 0;
+}
+
+Output
+Enter string: Hello
+Individual characters are:
+H
+e
+l
+l
+o
+    </xmp></pre>
+    <h2>
+        Program 29
+    </h2>
+    <pre><xmp>
+    //Program to Splitting into a number of sub-strings
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int n, len=0, i, count=0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    cout<<"Enter number of parts: ";
+    cin>>n;
+
+    for(i=0; str[i]!='\0'; i++)
+        len++;
+
+    if(len % n != 0)
+    {
+        cout<<"Not possible";
+        return 0;
+    }
+
+    int size = len / n;
+
+    cout<<"Substrings:"<<endl;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        cout<<str[i];
+        count++;
+
+        if(count == size)
+        {
+            cout<<endl;
+            count = 0;
+        }
+    }
+
+    return 0;
+}
+
+
+Output
+Enter string: Programming
+Enter number of parts: 3
+Substrings:
+Pro
+gra
+mmi
+ng
+    </xmp></pre>
+    <h2>
+        Program 30
+    </h2>
+    <pre><xmp>
+     //Program to swap two string variables without using third or temp variable.
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char a[100], b[100], temp[100];
+
+    cout<<"Enter first string: ";
+    cin>>a;
+
+    cout<<"Enter second string: ";
+    cin>>b;
+
+    strcpy(temp, a);
+    strcpy(a, b);
+    strcpy(b, temp);
+
+    cout<<"After swap:"<<endl;
+    cout<<"a = "<<a<<endl;
+    cout<<"b = "<<b;
+    
+    return 0;
+}
+
+Output
+Enter first string: Hello
+Enter second string: World
+After swap:
+a = World
+b = Hello
+    </xmp></pre>
+    <h2>Program 31</h2>
+    <pre>
+        <xmp>
+        //Read two String user input and check if first contains second?
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char a[100], b[50];
+    int i, j, count;
+
+    cout<<"Enter first string: ";
+    cin>>a;
+
+    cout<<"Enter second string: ";
+    cin>>b;
+
+    for(i=0; a[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; b[j]!='\0'; j++)
+        {
+            if(a[i+j] == b[j])
+                count++;
+        }
+
+        if(count > 0 && count == j)
+        {
+            cout<<"Yes, it contains";
+            return 0;
+        }
+    }
+
+    cout<<"No, it does not contain";
+
+    return 0;
+}
+
+Output
+Enter first string: programming
+Enter second string: gram
+Yes, it contains
+
+Enter first string: programming
+Enter second string: code
+No, it does not contain
+        </xmp>
+    </pre>
+    <h2>
+        Program 32
+    </h2>
+    <pre><xmp>
+      //Reverse String Word by Word
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50], word[10][10];
+    int i=0, j=0, w=0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,50);
+    while(str[i] != '\0')
+    {
+        if(str[i] != ' ')
+        {
+            word[w][j] = str[i];
+            j++;
+        }
+        else
+        {
+            word[w][j] = '\0';
+            w++;
+            j = 0;
+        }
+        i++;
+    }
+
+    word[w][j] = '\0'; 
+    for(i=w; i>=0; i--)
+    {
+        cout<<word[i]<<" ";
+    }
+
+    return 0;
+}
+
+Output
+Enter string: I love programming
+Reversed string word by word: programming love I 
+    </xmp></pre>
+    <h2>
+        Program 33
+    </h2>
+    <pre><xmp>
+     //Write a program to check if two Strings are created with same characters?
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char a[50], b[50];
+    int i, j, found;
+
+    cout<<"Enter first string: ";
+    cin>>a;
+
+    cout<<"Enter second string: ";
+    cin>>b;
+
+    if(strlen(a) != strlen(b))
+    {
+        cout<<"Not same characters";
+        return 0;
+    }
+
+    for(i=0; a[i]!='\0'; i++)
+    {
+        found = 0;
+
+        for(j=0; b[j]!='\0'; j++)
+        {
+            if(a[i] == b[j])
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        if(found == 0)
+        {
+            cout<<"Not same characters";
+            return 0;
+        }
+    }
+
+    cout<<"Same characters";
+
+    return 0;
+}
+
+Output
+Enter first string: abc
+Enter second string: cab
+Same characters
+
+Enter first string: abc
+Enter second string: abcd
+Not same characters
+    </xmp></pre>
+    <h2>Program 34</h2>
+    <pre><xmp>
+      //Write a program to find out first non repeated character from input String?
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, j, count;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        if(count == 1)
+        {
+            cout<<"First non-repeated character: "<<str[i];
+            return 0;
+        }
+    }
+
+    cout<<"No non-repeated character";
+
+    return 0;
+}
+
+Output
+Enter string: programming
+First non-repeated character: p
+
+Enter string: aabbcc
+No non-repeated character
+    </xmp></pre>
+    <h2>Program 35</h2>
+    <pre><xmp>
+      //Write a C++ method to count all words in a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 1;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]==' ')
+            count++;
+    }
+
+    cout<<"Total words: "<<count;
+
+    return 0;
+}
+
+Output
+Enter string: I love programming in C++
+Total words: 5
+    </xmp></pre>
+    <h2>
+        Program 36
+    </h2>
+    <pre><xmp>
+        //Write a C++ method to count all vowels in a string
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]=='a' || str[i]=='e' || str[i]=='i' || 
+           str[i]=='o' || str[i]=='u' ||
+           str[i]=='A' || str[i]=='E' || str[i]=='I' || 
+           str[i]=='O' || str[i]=='U')
+        {
+            count++;
+        }
+    }
+
+    cout<<"Total vowels: "<<count;
+
+    return 0;
+}
+Output
+Enter string: I love programming in C++
+Total vowels: 8
+    </xmp></pre>
+    <h2>Program 37</h2>
+    <pre>
+        <xmp>
+         //Write a C++ Program to Sort Names in an Alphabetical Order
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char name[5][20];
+    int i, j;
+
+    cout<<"Enter 5 names:\n";
+    for(i=0; i<5; i++)
+        cin>>name[i];
+
+    for(i=0; i<5; i++)
+    {
+        for(j=i+1; j<5; j++)
+        {
+            if(strcmp(name[i], name[j]) > 0)
+            {
+                char temp[20];
+                strcpy(temp, name[i]);
+                strcpy(name[i], name[j]);
+                strcpy(name[j], temp);
+            }
+        }
+    }
+
+    cout<<"\nSorted names:\n";
+    for(i=0; i<5; i++)
+        cout<<name[i]<<endl;
+
+    return 0;
+}
+
+
+
+Output 
+Enter 5 names:
+Nakul
+Amit
+Rohit
+Sonia
+Priya
+
+Sorted names:
+Amit
+Nakul
+Priya
+Rohit
+Sonia
+        </xmp>
+    </pre>
+    <h2>Program 38</h2>
+    <pre><xmp>
+     //Write a C++ method to compute the future investment value at a given interest rate for a specified number of years.
+#include<iostream>
+#include<cmath>
+using namespace std;
+
+double futureValue(double p, double r, int n)
+{
+    return p * pow(1 + r/100, n);
+}
+
+int main()
+{
+    double p, r;
+    int n;
+
+    cout<<"Enter amount: ";
+    cin>>p;
+
+    cout<<"Enter interest rate: ";
+    cin>>r;
+
+    cout<<"Enter years: ";
+    cin>>n;
+
+    cout<<"Future value: "<<futureValue(p, r, n);
+
+    return 0;
+}
+
+Output
+Enter amount: 1000
+Enter interest rate: 5
+Enter years: 3
+Future value: 1157.63
+    </xmp></pre>
+    <h2>
+        Program 39
+    </h2>
+    <pre><xmp>
+     //Write a C++ method to print characters between two characters (i.e. A to P).
+#include<iostream>
+#include<cstring>
+using namespace  std;
+void printchar(){
+    for(char c='A'; c<='P'; c++){
+        cout<<c<<"  ";
+    }}
+int main(){
+    printchar();
+    return 0;
+}
+
+
+Output
+A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P
+    </xmp>
+    </pre>
+    <h2>
+        Program 40
+    </h2>
+    <pre><xmp>
+     //Write a C++ method to check whether a string is a valid password.
+#include<iostream>
+using namespace std;
+
+int checkPassword(char str[])
+{
+    int i=0, len=0, digit=0;
+
+    while(str[i] != '\0')
+    {
+        len++;
+
+        if(str[i] >= '0' && str[i] <= '9')
+            digit = 1;
+
+        i++;
+    }
+
+    if(len >= 6 && digit == 1)
+        return 1;
+    else
+        return 0;
+}
+
+int main()
+{
+    char pass[50];
+
+    cout<<"Enter password: ";
+    cin>>pass;
+
+    if(checkPassword(pass))
+        cout<<"Valid Password";
+    else
+        cout<<"Invalid Password";
+
+    return 0;
+}
+
+Output
+Enter password: hello123
+Valid Password
+
+Enter password: hello
+Invalid Password
+    </xmp></pre>
+    <h2>Program 41</h2>
+    <pre>
+        <xmp>
+       //Write a C++ method to display the current date and time.
+#include<iostream>
+#include<ctime>
+using namespace std;
+
+void show()
+{
+    time_t t = time(0);
+    tm *x = localtime(&t);
+
+    cout<<"Date: "<<x->tm_mday<<"/"<<x->tm_mon+1<<"/"<<x->tm_year+1900<<endl;
+    cout<<"Time: "<<x->tm_hour<<":"<<x->tm_min<<":"<<x->tm_sec;
+}
+
+int main()
+{
+    show();
+    return 0;
+}
+
+
+Output
+Date: 5/4/2026
+Time: 13:55:42
+        </xmp>
+    </pre>
+    <h2>Program 42</h2>
+    <pre>
+        <xmp>
+       //Write a C++ method that accepts three integers and returns true if one is the middle point between the other two integers, otherwise false
+#include<iostream>
+using namespace std;
+
+bool check(int a, int b, int c)
+{
+    if((a>b && a<c) || (a<c && a>b))
+        return true;
+
+    if((b>a && b<c) || (b<c && b>a))
+        return true;
+
+    if((c>a && c<b) || (c<b && c>a))
+        return true;
+
+    return false;
+}
+
+int main()
+{
+    int a,b,c;
+
+    cout<<"Enter 3 numbers: ";
+    cin>>a>>b>>c;
+
+    if(check(a,b,c))
+        cout<<"True";
+    else
+        cout<<"False";
+
+    return 0;
+}
+
+Output
+Enter 3 numbers: 5 2 8
+
+True
+        </xmp>
+    </pre>
+    <h2>Program 43</h2>
+    <pre>
+        <xmp>
+         // Program to perform Deep Copy for String?
+#include <iostream>
+#include <cstring>  
+using namespace std;
+
+int main() {
+    char str1[50], *str2;
+    
+    cout << "Enter a string: ";
+    cin.getline(str1, 50);  
+    str2 = new char[strlen(str1) + 1];  
+    for(int i = 0; str1[i] != '\0'; i++) {
+        str2[i] = str1[i];
+    }
+    str2[strlen(str1)] = '\0';  
+
+    cout << "Original string: " << str1 << endl;
+    cout << "Copied string  : " << str2 << endl;
+
+    str2[0] = 'X';
+    cout << "After modifying copied string:" << endl;
+    cout << "Original string: " << str1 << endl;
+    cout << "Copied string  : " << str2 << endl;
+
+    delete[] str2; 
+    return 0;
+}
+
+Output
+Enter a string: HelloWorld
+
+Original string: HelloWorld
+Copied string  : HelloWorld
+After modifying copied string:
+Original string: HelloWorld
+Copied string  : XelloWorld
+        </xmp>
+    </pre>
+    <h2>Program 44</h2>
+    <pre><xmp>
+       // Program to Check Anagram
+#include <iostream>
+using namespace std;
+
+int main() {
+    char str1[100], str2[100];
+    int count[256] = {0};
+
+    cout << "Enter first string: ";
+    cin.getline(str1, 100);
+
+    cout << "Enter second string: ";
+    cin.getline(str2, 100);
+
+    int i;
+
+    // Count characters of str1
+    for(i = 0; str1[i] != '\0'; i++) {
+        count[str1[i]]++;
+    }
+
+    // Subtract characters of str2
+    for(i = 0; str2[i] != '\0'; i++) {
+        count[str2[i]]--;
+    }
+
+    // Check all counts
+    for(i = 0; i < 256; i++) {
+        if(count[i] != 0) {
+            cout << "Not Anagrams";
+            return 0;
+        }
+    }
+
+    cout << "Anagrams";
+    return 0;
+}
+
+Output
+listen
+silent
+
+Anagrams
+    </xmp></pre>
+   <h2>Program 45</h2>
+   <pre><xmp>
+    // Program to perform Deep Copy for String?
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char str1[100];
+    char *str2;
+
+    cout << "Enter a string: ";
+    cin.getline(str1, 100);
+
+    str2 = new char[strlen(str1) + 1];
+
+    for(int i = 0; str1[i] != '\0'; i++) {
+        str2[i] = str1[i];
+    }
+    str2[strlen(str1)] = '\0'; 
+    cout << "Original string (str1): " << str1 << endl;
+    cout << "Copied string (str2): " << str2 << endl;
+
+    str2[0] = 'X';
+
+    cout << "\nAfter modifying str2:" << endl;
+    cout << "str1: " << str1 << endl;
+    cout << "str2: " << str2 << endl;
+    delete[] str2;
+
+    return 0;
+}
+
+Output
+Enter a string: hello
+Original string (str1): hello
+Copied string (str2): hello
+
+After modifying str2:
+str1: hello
+str2: Xello
+   </xmp></pre> 
+   <h2>Program 46</h2>
+   <pre><xmp>
+    #include <iostream>
+using namespace std;
+
+int main() {
+    char str[100];
+    int vowels = 0, consonants = 0;
+
+    cout << "Enter a string: ";
+    cin.getline(str, 100);
+
+    for(int i = 0; str[i] != '\0'; i++) {
+        char ch = str[i];
+
+        // Convert uppercase to lowercase
+        if(ch >= 'A' && ch <= 'Z') {
+            ch = ch + 32;
+        }
+
+        // Check if alphabet
+        if(ch >= 'a' && ch <= 'z') {
+            if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+                vowels++;
+            else
+                consonants++;
+        }
+    }
+
+    cout << "Vowels = " << vowels << endl;
+    cout << "Consonants = " << consonants << endl;
+
+    return 0;
+}
+
+Hello World
+
+Vowels = 3
+Consonants = 7
+   </xmp></pre>
+   <h2>
+    Program 47
+   </h2>
+   <pre><xmp>
+    // Program to find all subsets of a string
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char str[50];
+
+    cout << "Enter a string: ";
+    cin.getline(str, 50);
+
+    int n = strlen(str);
+
+    int total = 1 << n;
+
+    cout << "All subsets are:\n";
+
+    for(int i = 0; i < total; i++) {
+        for(int j = 0; j < n; j++) {
+            if(i & (1 << j)) {
+                cout << str[j];
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+Output
+abc
+
+
+a
+b
+ab
+c
+ac
+bc
+abc
+   </xmp></pre>
+<a href="index.html">Back to Home</a>
+</body>
+</html>
