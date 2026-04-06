@@ -1,0 +1,11 @@
+//15.Write a C++ program to display the system time
+
+
+#include<iostream>
+#include<ctime>
+using namespace std;
+int main(){
+time_t t=time(0);
+cout<<ctime(&t);
+return 0;
+}
